@@ -1,0 +1,84 @@
+{% extends "main.html" %}
+
+{% block htmltitle %}<title>{{ config.site_name }} | Red Teaming &amp; MalDev</title>{% endblock %}
+
+{% block extrahead %}
+  {{ super() }}
+  <link rel="preload" href="{{ 'assets/rw/skyline.webp' | url }}" as="image">
+{% endblock %}
+
+{% block container %}
+  <div class="rw-home md-content" data-md-component="content">
+    <article class="md-content__inner">
+      <section class="rw-hero">
+        <div class="rw-wrap">
+          <div class="rw-copy">
+            <div class="rw-kicker"><span aria-hidden="true">&gt;_</span> Security research blog</div>
+            <h1 id="red-teaming-maldev">Red Teaming<br>&amp; <span>MalDev</span></h1>
+            {{ page.content.split('</h1>')[-1] }}
+            <div class="rw-actions">
+              <a class="rw-primary" href="#topics">Browse topics {% include ".icons/octicons/arrow-down-16.svg" %}</a>
+              <a href="{{ config.repo_url }}">{% include ".icons/octicons/mark-github-16.svg" %} View on GitHub</a>
+            </div>
+          </div>
+          <picture class="rw-emblem">
+            <source media="(prefers-reduced-motion: reduce)"
+                    srcset="{{ 'assets/rw/logo.webp' | url }}" width="760" height="760">
+            <img src="{{ 'assets/rw/logo.gif' | url }}" alt="RaccoonWare"
+                 width="310" height="320" style="display:block;width:100%;height:auto" fetchpriority="high">
+          </picture>
+        </div>
+      </section>
+
+      {% set topics = [
+        ('Redteaming', 'Red Teaming', 'red'),
+        ('maldev', 'MalDev', 'cyan'),
+        ('cheatsheets', 'Cheat Sheets', 'purple')
+      ] %}
+      {% set groups = {} %}
+      {% for folder, title, tone in topics %}
+        {% set entries = [] %}
+        {% for entry in nav.pages if entry.file.src_uri.startswith(folder ~ '/') %}
+          {% set _ = entries.append(entry) %}
+        {% endfor %}
+        {% set _ = groups.update({folder: entries}) %}
+      {% endfor %}
+
+      <section class="rw-wrap rw-topics" id="topics" aria-labelledby="topics-heading">
+        <h2 id="topics-heading"><span aria-hidden="true">//</span> Topics</h2>
+        <div class="rw-cards">
+          {% for folder, title, tone in topics %}
+            {% set count = groups[folder] | length %}
+            <a class="rw-card rw-{{ tone }}" href="#{{ folder | lower }}">
+              <span class="rw-art" aria-hidden="true"></span>
+              <span class="rw-card-label">{{ title }}
+                <small>{{ count }} {{ 'entry' if count == 1 else 'entries' }}</small>
+              </span>
+              {% include ".icons/octicons/arrow-right-24.svg" %}
+            </a>
+          {% endfor %}
+        </div>
+        {% for folder, title, tone in topics %}
+          <section class="rw-index rw-{{ tone }}" id="{{ folder | lower }}" tabindex="-1">
+            <h2>{{ title }} <a href="#topics">Close ×</a></h2>
+            <ul>
+              {% for entry in groups[folder] %}
+                <li><a href="{{ entry.url | url }}">{{ entry.title | e }}</a></li>
+              {% endfor %}
+            </ul>
+          </section>
+        {% endfor %}
+      </section>
+    </article>
+  </div>
+{% endblock %}
+
+{% block footer %}
+  <footer class="rw-footer">
+    <div class="rw-wrap">
+      <span>RaccoonWare</span>
+      <a href="{{ 'DISCLAIMER/' | url }}">Disclaimer</a>
+      <a href="{{ config.repo_url }}">GitHub {% include ".icons/octicons/arrow-up-right-16.svg" %}</a>
+    </div>
+  </footer>
+{% endblock %}
