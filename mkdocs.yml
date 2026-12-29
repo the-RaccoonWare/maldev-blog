@@ -33,7 +33,7 @@ theme:
     - search.suggest
 
 extra_css:
-  - custom.css
+  - custom.css?v=projects-1
   - syntax.css
   - search-preview.css
 
