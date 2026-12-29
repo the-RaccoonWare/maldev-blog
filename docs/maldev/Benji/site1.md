@@ -4,7 +4,7 @@ this is a test
 
 Lorem ipsum 
 
-![](https://raw.githubusercontent.com/Team-Recon-Black-Ops/maldev-blog/master/assets/banner.png)
+![RaccoonWare](../../assets/rw/logo.gif)
 
 ```bash
 #!/bin/bash
