@@ -1,0 +1,9 @@
+{# Keep the external blog accessible when the header links collapse. #}
+<a href="{{ config.repo_url }}" title="{{ lang.t('source') }}" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    {% set icon = config.theme.icon.repo or "fontawesome/brands/git-alt" %}
+    {% include ".icons/" ~ icon ~ ".svg" %}
+  </div>
+  <div class="md-source__repository">{{ config.repo_name }}</div>
+</a>
+<a class="rw-partner" href="https://benjitrapp.github.io/">Der Benji <span aria-hidden="true" class="md-icon">{% include ".icons/octicons/arrow-up-right-16.svg" %}</span></a>
