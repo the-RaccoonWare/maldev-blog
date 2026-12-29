@@ -35,9 +35,11 @@ theme:
 extra_css:
   - custom.css
   - syntax.css
+  - search-preview.css
 
 extra_javascript:
   - syntax.js
+  - search-preview.js
 
 markdown_extensions:
   - def_list
