@@ -82,7 +82,7 @@
         ('TDC', 'transportable-detonation-chamber', 'tdc', 'purple',
          'Transportable Detonation Chamber is a portable Windows lab for malware analysis and reverse engineering.')
       ] %}
-      <section class="rw-wrap rw-projects" id="projects" aria-labelledby="projects-heading">
+      <section class="rw-wrap rw-projects" style="padding-bottom: 2rem" id="projects" aria-labelledby="projects-heading">
         <h2 id="projects-heading"><span aria-hidden="true">//</span> Featured projects</h2>
         <div class="rw-cards">
           {% for name, repo, logo, tone, summary in projects %}
@@ -100,11 +100,6 @@
           {% endfor %}
         </div>
       </section>
-
-      <div class="rw-wrap">
-        {{ benji_card('2026-05-28-threat-hunting-sysmon', 'Threat Hunting with Sysmon', 'sysmon-threat-hunting',
-                      'What did the exercise leave behind? Benji shows how to follow the trail in Windows event logs.') }}
-      </div>
     </article>
   </div>
 {% endblock %}
