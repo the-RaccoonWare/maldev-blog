@@ -79,7 +79,7 @@ Certificate Transparency (CT) logs are public databases that record all SSL/TLS 
 
 * [CertStream Calidog](https://certstream.calidog.io/)
 * [Meta Certificate Transparency](https://developers.facebook.com/docs/certificate-transparency)
-* [Google Certificate Transparency](certificate.transparency.dev)
+* [Google Certificate Transparency](https://certificate.transparency.dev/)
 
 
 ### DNS Resolution
