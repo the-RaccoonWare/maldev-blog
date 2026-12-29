@@ -1,19 +1,19 @@
 # RaccoonWare | Red Teaming & MalDev
 
-[![RaccoonWare animated logo](docs/assets/rw/logo.gif)](https://the-raccoonware.github.io/maldev-blog/)
+[![RaccoonWare animated logo](docs/assets/rw/logo.gif)](https://raccoonwa.re/)
 
-[**Read the blog ↗**](https://the-raccoonware.github.io/maldev-blog/) · [Browse topics](https://the-raccoonware.github.io/maldev-blog/#topics) · [Disclaimer](https://the-raccoonware.github.io/maldev-blog/DISCLAIMER/)
+[**Read the blog ↗**](https://raccoonwa.re/) · [Browse topics](https://raccoonwa.re/#topics) · [Disclaimer](https://raccoonwa.re/DISCLAIMER/)
 
 [![Build blog](https://github.com/the-RaccoonWare/maldev-blog/actions/workflows/mkdocs-build.yml/badge.svg?branch=main)](https://github.com/the-RaccoonWare/maldev-blog/actions/workflows/mkdocs-build.yml)
 
 RaccoonWare is a collection of security research notes, lab experiments and cheat sheets.
-Use the [website](https://the-raccoonware.github.io/maldev-blog/) to search across articles, or browse the Markdown files here on GitHub.
+Use the [website](https://raccoonwa.re/) to search across articles, or browse the Markdown files here on GitHub.
 
 | Topic | On the blog | On GitHub |
 | --- | --- | --- |
-| Red Teaming | [Browse notes](https://the-raccoonware.github.io/maldev-blog/#redteaming) | [docs/Redteaming](docs/Redteaming/) |
-| MalDev | [Coming soon](https://the-raccoonware.github.io/maldev-blog/#maldev) | — |
-| Cheat Sheets | [Browse references](https://the-raccoonware.github.io/maldev-blog/#cheatsheets) | [docs/cheatsheets](docs/cheatsheets/) |
+| Red Teaming | [Browse notes](https://raccoonwa.re/#redteaming) | [docs/Redteaming](docs/Redteaming/) |
+| MalDev | [Coming soon](https://raccoonwa.re/#maldev) | — |
+| Cheat Sheets | [Browse references](https://raccoonwa.re/#cheatsheets) | [docs/cheatsheets](docs/cheatsheets/) |
 
 ## Preview locally
 
