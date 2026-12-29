@@ -1,6 +1,11 @@
-# Welcome
+---
+template: home.html
+title: Home
+hide:
+    - navigation
+    - toc
+---
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/Team-Recon-Black-Ops/maldev-blog/main/assets/banner.png">
-</p>
+# Red Teaming & MalDev
 
+Research notes, lab experiments and cheat sheets from the RaccoonWare team.
