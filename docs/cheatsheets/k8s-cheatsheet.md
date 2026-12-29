@@ -1,6 +1,6 @@
 # Kubernetes malicious commands 
 
-Keep in mind that additional info is present [here](https://team-recon-black-ops.github.io/maldev-blog/containers/kubernetes/) 
+See the [Kubernetes notes](../Redteaming/containers/kubernetes.md) for additional context.
 
 ## Summary
 - [Kubernetes malicious commands](#kubernetes-malicious-commands)
