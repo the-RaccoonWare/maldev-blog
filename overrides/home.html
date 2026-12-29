@@ -72,9 +72,39 @@
             {% endif %}
           </section>
         {% endfor %}
+      </section>
+
+      {% set projects = [
+        ('RaccoonsDen', 'RaccoonsDen', 'den', 'cyan',
+         'A peer-to-peer platform for teams to run security exercises together and document their findings.'),
+        ('TrashPandaPaws', 'TrashPandaPaws', 'paws', 'red',
+         'A Raspberry Pi and a custom circuit board for studying what network monitoring tools can see.'),
+        ('TDC', 'transportable-detonation-chamber', 'tdc', 'purple',
+         'Transportable Detonation Chamber is a portable Windows lab for malware analysis and reverse engineering.')
+      ] %}
+      <section class="rw-wrap rw-projects" id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading"><span aria-hidden="true">//</span> Featured projects</h2>
+        <div class="rw-cards">
+          {% for name, repo, logo, tone, summary in projects %}
+            <a class="rw-project rw-{{ tone }}" href="https://github.com/BenjiTrapp/{{ repo }}">
+              <span class="rw-project-art">
+                <img src="{{ ('assets/rw/' ~ logo ~ '.webp') | url }}" alt="" loading="lazy" decoding="async">
+              </span>
+              <strong>{{ name }}</strong>
+              <span class="rw-project-summary">{{ summary }}</span>
+              <span class="rw-project-link" aria-hidden="true">
+                {% include ".icons/octicons/mark-github-16.svg" %} View on GitHub
+                {% include ".icons/octicons/arrow-up-right-16.svg" %}
+              </span>
+            </a>
+          {% endfor %}
+        </div>
+      </section>
+
+      <div class="rw-wrap">
         {{ benji_card('2026-05-28-threat-hunting-sysmon', 'Threat Hunting with Sysmon', 'sysmon-threat-hunting',
                       'What did the exercise leave behind? Benji shows how to follow the trail in Windows event logs.') }}
-      </section>
+      </div>
     </article>
   </div>
 {% endblock %}
