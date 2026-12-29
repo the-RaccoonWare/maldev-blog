@@ -21,8 +21,12 @@
               <a href="{{ config.repo_url }}">{% include ".icons/octicons/mark-github-16.svg" %} View on GitHub</a>
             </div>
           </div>
-          <img class="rw-emblem" alt="RacconWare" width="760" height="760"
-               src="{{ 'assets/rw/logo.webp' | url }}" fetchpriority="high">
+          <picture class="rw-emblem">
+            <source media="(prefers-reduced-motion: reduce)"
+                    srcset="{{ 'assets/rw/logo.webp' | url }}" width="760" height="760">
+            <img src="{{ 'assets/rw/logo.gif' | url }}" alt="RaccoonWare"
+                 width="310" height="320" style="display:block;width:100%;height:auto" fetchpriority="high">
+          </picture>
         </div>
       </section>
 
