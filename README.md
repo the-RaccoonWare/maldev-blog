@@ -12,7 +12,7 @@ Use the [website](https://the-raccoonware.github.io/maldev-blog/) to search acro
 | Topic | On the blog | On GitHub |
 | --- | --- | --- |
 | Red Teaming | [Browse notes](https://the-raccoonware.github.io/maldev-blog/#redteaming) | [docs/Redteaming](docs/Redteaming/) |
-| MalDev | [Browse lab notes](https://the-raccoonware.github.io/maldev-blog/#maldev) | [docs/maldev](docs/maldev/) |
+| MalDev | [Coming soon](https://the-raccoonware.github.io/maldev-blog/#maldev) | — |
 | Cheat Sheets | [Browse references](https://the-raccoonware.github.io/maldev-blog/#cheatsheets) | [docs/cheatsheets](docs/cheatsheets/) |
 
 ## Preview locally

@@ -52,7 +52,7 @@
             <a class="rw-card rw-{{ tone }}" href="#{{ folder | lower }}">
               <span class="rw-art" aria-hidden="true"></span>
               <span class="rw-card-label">{{ title }}
-                <small>{{ count }} {{ 'entry' if count == 1 else 'entries' }}</small>
+                <small>{% if count %}{{ count }} {{ 'entry' if count == 1 else 'entries' }}{% else %}Coming soon{% endif %}</small>
               </span>
               {% include ".icons/octicons/arrow-right-24.svg" %}
             </a>
@@ -61,11 +61,15 @@
         {% for folder, title, tone in topics %}
           <section class="rw-index rw-{{ tone }}" id="{{ folder | lower }}" tabindex="-1">
             <h2>{{ title }} <a href="#topics">Close ×</a></h2>
-            <ul>
-              {% for entry in groups[folder] %}
-                <li><a href="{{ entry.url | url }}">{{ entry.title | e }}</a></li>
-              {% endfor %}
-            </ul>
+            {% if groups[folder] %}
+              <ul>
+                {% for entry in groups[folder] %}
+                  <li><a href="{{ entry.url | url }}">{{ entry.title | e }}</a></li>
+                {% endfor %}
+              </ul>
+            {% else %}
+              <p class="md-typeset">Our first {{ title }} lab notes are coming soon.</p>
+            {% endif %}
           </section>
         {% endfor %}
       </section>
