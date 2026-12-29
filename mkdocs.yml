@@ -15,9 +15,9 @@ theme:
   palette:
     - scheme: slate
       toggle:
-        icon: octicons/sun-24
-        name: Switch to light mode
-    - scheme: default
+        icon: material/weather-sunset
+        name: Switch to Synthwave
+    - scheme: synthwave
       toggle:
         icon: octicons/moon-24
         name: Switch to dark mode
