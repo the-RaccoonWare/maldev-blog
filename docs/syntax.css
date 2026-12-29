@@ -10,16 +10,16 @@
   --md-code-hl-comment-color: #92a6bd;
   --rw-bar: #152235;
 }
-[data-md-color-scheme="default"] .md-typeset .highlight {
-  --md-code-bg-color: #fff;
-  --md-code-fg-color: #172845;
-  --md-code-hl-keyword-color: #7333ad;
-  --md-code-hl-function-color: #006b70;
-  --md-code-hl-string-color: #22662c;
-  --md-code-hl-number-color: #924600;
-  --md-code-hl-variable-color: #164fb5;
-  --md-code-hl-comment-color: #58677e;
-  --rw-bar: #e8eff7;
+[data-md-color-scheme="synthwave"] .md-typeset .highlight {
+  --md-code-bg-color: var(--panel);
+  --md-code-fg-color: var(--ink);
+  --md-code-hl-keyword-color: #ff83e3;
+  --md-code-hl-function-color: var(--aqua);
+  --md-code-hl-string-color: #57ebaf;
+  --md-code-hl-number-color: #ffd060;
+  --md-code-hl-variable-color: #c8a9ff;
+  --md-code-hl-comment-color: #ada1cb;
+  --rw-bar: var(--raised);
 }
 .md-typeset .highlight {
   --md-code-hl-constant-color: var(--md-code-hl-function-color);

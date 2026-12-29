@@ -59,10 +59,6 @@
   text-transform: uppercase;
   letter-spacing: .075em;
 }
-[data-md-color-scheme="default"] .rw-results { --rw-match: #006a72 }
-[data-md-color-scheme="default"] .rw-results .rw-red { --tone: #b02b47 }
-[data-md-color-scheme="default"] .rw-results .rw-cyan { --tone: #006a72 }
-[data-md-color-scheme="default"] .rw-results .rw-purple { --tone: #7540b5 }
 .rw-preview strong { display: block; font: 700 .9rem/1.32 var(--display); margin-top: .12rem }
 .rw-section { display: block; font-weight: 600; margin-top: .15rem }
 .rw-excerpt {
