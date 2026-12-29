@@ -449,3 +449,49 @@ a.rw-benji:is(:hover, :focus-visible) { border-color: var(--accent); color: var(
   .rw-benji strong { font-size: 1.18rem }
   .rw-benji > span { grid-column: 1 / -1 }
 }
+
+/* Home page project showcase */
+.rw-projects { scroll-margin-top: 4.65rem }
+.rw-projects + .rw-wrap { padding-bottom: 2rem }
+.rw-project {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--panel);
+}
+.rw-project:is(:hover, :focus-visible) { border-color: var(--tone); box-shadow: var(--glow, none) }
+.rw-project:focus-visible { outline: 2px solid var(--tone); outline-offset: 3px }
+.rw-project-art {
+  display: grid;
+  place-items: center;
+  height: 9.5rem;
+  background:
+    radial-gradient(ellipse at 50% 65%, color-mix(in srgb, var(--tone) 23%, transparent), transparent 70%),
+    linear-gradient(var(--md-default-bg-color), transparent);
+}
+.rw-project-art img { height: 8rem; width: 100%; object-fit: contain }
+.rw-project strong, .rw-project-summary, .rw-project-link { margin-inline: 1rem }
+.rw-project strong { font: 700 clamp(1rem, 2vw, 1.28rem)/1.2 var(--display); letter-spacing: -.035em }
+.rw-project-summary { margin-block: .45rem .9rem; color: var(--md-typeset-color); font-size: .79rem; line-height: 1.5 }
+.rw-project-link {
+  display: flex;
+  align-items: center;
+  gap: .38rem;
+  margin-top: auto;
+  padding-block: .75rem;
+  border-top: 1px solid var(--line);
+  color: var(--tone);
+  font: 700 .76rem var(--display);
+}
+.rw-project-link svg { width: 1.2em; fill: currentColor }
+.rw-project-link svg:last-child { margin-left: auto }
+@media (max-width: 48em) {
+  .rw-projects .rw-cards { grid-template-columns: 1fr }
+  .rw-project { display: grid; grid-template-columns: 25% 1fr; padding-block: .9rem 0 }
+  .rw-project-art { grid-row: 1 / 3; height: auto; background: radial-gradient(closest-side, color-mix(in srgb, var(--tone) 26%, transparent), transparent) }
+  .rw-project-art img { height: 5rem; padding-left: .5rem }
+  .rw-project-link { grid-column: 1 / -1 }
+}
