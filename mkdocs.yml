@@ -34,6 +34,10 @@ theme:
 
 extra_css:
   - custom.css
+  - syntax.css
+
+extra_javascript:
+  - syntax.js
 
 markdown_extensions:
   - def_list
@@ -45,6 +49,16 @@ markdown_extensions:
   - pymdownx.superfences
   - pymdownx.highlight:
       anchor_linenums: true
+      pygments_lang_class: true
+      auto_title: true
+      auto_title_map:
+        Text Only: Text
+      # Office examples use vb and vba. Pygments has no VBA lexer.
+      extend_pygments_lang:
+        - name: vb
+          lang: vbnet
+        - name: vba
+          lang: vbnet
   - pymdownx.inlinehilite
   - pymdownx.snippets
   - attr_list
