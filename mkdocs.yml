@@ -33,7 +33,7 @@ theme:
     - search.suggest
 
 extra_css:
-  - custom.css?v=projects-1
+  - custom.css?v=notes-1
   - syntax.css
   - search-preview.css
 
@@ -71,3 +71,10 @@ markdown_extensions:
 plugins:
   - search
   - git-revision-date-localized
+
+hooks:
+  - hooks/navigation.py
+  - hooks/notes.py
+
+watch:
+  - field-notes
