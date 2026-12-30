@@ -7,6 +7,23 @@
   <link rel="preload" href="{{ 'assets/rw/skyline.webp' | url }}" as="image">
 {% endblock %}
 
+{% macro directory(items) %}
+  {% for item in items if item.is_section %}
+    <details>
+      <summary>{{ item.title | e }}</summary>
+      {{ directory(item.children) }}
+    </details>
+  {% endfor %}
+  {% set pages = items | selectattr("is_page") | list %}
+  {% if pages %}
+    <ul>
+      {% for entry in pages %}
+        <li><a href="{{ entry.url | url }}">{{ (entry.typeset.title if entry.typeset else entry.title) | e }}</a></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endmacro %}
+
 {% block container %}
   <div class="rw-home md-content" data-md-component="content">
     <article class="md-content__inner">
@@ -45,7 +62,10 @@
       {% endfor %}
 
       <section class="rw-wrap rw-topics" id="topics" aria-labelledby="topics-heading">
-        <h2 id="topics-heading"><span aria-hidden="true">//</span> Topics</h2>
+        <div class="rw-topic-heading">
+          <h2 id="topics-heading"><span aria-hidden="true">//</span> Topics</h2>
+          <a href="{{ 'field-notes/' | url }}">Field Notes {% include ".icons/octicons/arrow-right-24.svg" %}</a>
+        </div>
         <div class="rw-cards">
           {% for folder, title, tone in topics %}
             {% set count = groups[folder] | length %}
@@ -62,11 +82,9 @@
           <section class="rw-index rw-{{ tone }}" id="{{ folder | lower }}" tabindex="-1">
             <h2>{{ title }} <a href="#topics">Close ×</a></h2>
             {% if groups[folder] %}
-              <ul>
-                {% for entry in groups[folder] %}
-                  <li><a href="{{ entry.url | url }}">{{ entry.title | e }}</a></li>
-                {% endfor %}
-              </ul>
+              {% for group in nav if group.is_section and group.title == title %}
+                {{ directory(group.children) }}
+              {% endfor %}
             {% else %}
               <p class="md-typeset">Our first {{ title }} lab notes are coming soon.</p>
             {% endif %}

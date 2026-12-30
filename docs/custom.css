@@ -177,6 +177,37 @@ body[data-md-color-scheme] {
 .rw-card small { display: block; margin-top: .42rem; color: var(--subtle); font: .67rem var(--mono) }
 .rw-card svg { fill: currentColor; width: 1.12rem; margin-left: auto; color: var(--tone) }
 .rw-card:hover, .rw-card:focus-visible { border-color: var(--tone); transform: translateY(-2px) }
+.rw-topic-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.14rem;
+}
+.rw-topic-heading h2 { margin: 0 }
+.rw-topic-heading > a {
+  display: inline-flex;
+  align-items: center;
+  gap: .32rem;
+  color: var(--md-accent-fg-color);
+  font: 700 .88rem var(--display);
+}
+.rw-topic-heading svg { width: 1.05rem; fill: currentColor }
+.rw-index details {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: .5rem;
+  padding-inline: .95rem;
+  margin-bottom: .45rem;
+}
+.rw-index summary {
+  cursor: pointer;
+  padding-block: .82rem;
+  font: 700 .92rem var(--display);
+}
+.rw-index summary::marker { color: var(--md-accent-fg-color) }
+.rw-index details[open] > summary { color: var(--md-accent-fg-color) }
+.rw-index details details { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 0 0 0 .45rem; margin: 0 }
+.rw-index details ul { margin: 0 0 .5rem }
 .rw-index { display: none; scroll-margin-top: 4.65rem; margin-top: 2rem }
 .rw-index:target { display: block }
 .rw-index h2 { display: flex; justify-content: space-between; align-items: center }
@@ -245,6 +276,7 @@ body[data-md-color-scheme] {
   .rw-actions a { min-height: 2.25rem }
   .rw-topics { padding-block: 1.4rem 1.65rem }
   .rw-home h2 { font-size: 1.32rem; margin-bottom: .88rem }
+  .rw-topic-heading h2 { margin-bottom: 0 }
   .rw-cards { grid-template-columns: 1fr }
   .rw-card { padding: .4rem .95rem .4rem .65rem; min-height: 4.85rem; gap: .85rem }
   .rw-art { width: 3.9rem }
@@ -449,6 +481,34 @@ a.rw-benji:is(:hover, :focus-visible) { border-color: var(--accent); color: var(
   .rw-benji strong { font-size: 1.18rem }
   .rw-benji > span { grid-column: 1 / -1 }
 }
+
+@media (min-width: 60em) and (max-width: 67em) {
+  /* Still available through the drawer and footer. */
+  .rw-header .rw-links a[href$="DISCLAIMER/"] { display: none }
+}
+.rw-header .rw-links a { white-space: nowrap }
+
+/* Field Notes directory */
+.md-typeset h2.rw-notes + ul { margin: 0; padding: 0; list-style: none }
+.md-typeset h2.rw-notes + ul li {
+  margin: 0;
+  padding: .8rem 0;
+  color: var(--md-typeset-color);
+  font-size: .79rem;
+  line-height: 1.55;
+}
+.md-typeset h2.rw-notes + ul li + li { border-top: 1px solid var(--line) }
+.md-typeset h2.rw-notes + ul li a {
+  position: relative;
+  padding-right: 1.35rem;
+  text-wrap: balance;
+  display: block;
+  padding-bottom: .15rem;
+  font: 700 .95rem/1.35 var(--display);
+  color: var(--md-accent-fg-color);
+}
+.md-typeset h2.rw-notes + ul li a::after { content: "→"; font-family: var(--mono); position: absolute; right: 0; top: 0 }
+.md-typeset h2.rw-notes + ul li a:is(:hover, :focus-visible) { text-decoration: underline }
 
 /* Home page project showcase */
 .rw-projects { scroll-margin-top: 4.65rem }

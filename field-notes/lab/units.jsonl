@@ -1,0 +1,2 @@
+{"job":"gallery","before":["daily","A"],"after":["hourly","A"]}
+{"job":"index","before":["daily","B"],"after":["daily","C"]}

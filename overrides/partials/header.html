@@ -10,6 +10,7 @@
     <div class="rw-links">
       <a href="{{ nav.homepage.url | url }}" {% if page and page.is_homepage %}aria-current="page"{% endif %}>Home</a>
       <a href="{{ nav.homepage.url | url }}#topics">Topics</a>
+      <a href="{{ 'field-notes/' | url }}" {% if page and page.url == 'field-notes/' %}aria-current="page"{% endif %}>Field Notes</a>
       <a href="{{ 'DISCLAIMER/' | url }}" {% if page and page.url == 'DISCLAIMER/' %}aria-current="page"{% endif %}>Disclaimer</a>
       <a class="rw-partner" href="https://benjitrapp.github.io/">Der Benji <span aria-hidden="true" class="md-icon">{% include ".icons/octicons/arrow-up-right-16.svg" %}</span></a>
     </div>
