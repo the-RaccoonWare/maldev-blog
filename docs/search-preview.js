@@ -9,7 +9,9 @@
   const topics = {
     Redteaming: ["Red Teaming", "red"],
     maldev: ["MalDev", "cyan"],
-    cheatsheets: ["Cheat Sheets", "purple"]
+    cheatsheets: ["Cheat Sheets", "purple"],
+    "social-engineering": ["Social Engineering", "amber"],
+    "black-teaming": ["Black Teaming", "mint"]
   };
   const panel = document.createElement("div");
   panel.className = "rw-results";
