@@ -1,0 +1,3 @@
+{"role":"support","read":true,"recover":false}
+{"role":"reader","read":true,"recover":true}
+{"role":"reviewer","read":true,"recover":null}

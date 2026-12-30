@@ -1,0 +1,4 @@
+{"id":"a","kind":"accept","src":"192.0.2.24"}
+{"id":"a","kind":"attempt","peer":"192.0.2.10","status":504}
+{"id":"a","kind":"attempt","peer":"192.0.2.10","status":200}
+{"id":"b","kind":"attempt","peer":"192.0.2.10","status":200}
