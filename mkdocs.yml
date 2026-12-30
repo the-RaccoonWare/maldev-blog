@@ -1,5 +1,5 @@
 site_name: RaccoonWare
-site_description: Research notes, lab experiments and cheat sheets on red teaming and malware development.
+site_description: Research notes, lab experiments and cheat sheets on red teaming, malware development, social engineering and black teaming.
 site_url: https://raccoonwa.re/
 repo_url: https://github.com/the-RaccoonWare/maldev-blog
 edit_uri: edit/main/docs/
@@ -33,13 +33,13 @@ theme:
     - search.suggest
 
 extra_css:
-  - custom.css?v=notes-1
+  - custom.css?v=topics-2
   - syntax.css
   - search-preview.css
 
 extra_javascript:
   - syntax.js
-  - search-preview.js
+  - search-preview.js?v=topics-2
 
 markdown_extensions:
   - def_list
