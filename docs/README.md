@@ -6,6 +6,6 @@ hide:
     - toc
 ---
 
-# Red Teaming & MalDev
+# Red Teaming, Black Teaming & MalDev
 
 Research notes, lab experiments and cheat sheets from the RaccoonWare team.
