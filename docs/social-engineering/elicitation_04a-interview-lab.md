@@ -130,6 +130,10 @@ Give three volunteers the roles of host, analyst and observer. Everyone knows th
 
     Ask each participant which question changed the team's decision. If the answer is “none”, identify a question you could drop next time.
 
+## Take the interview into a Black Teaming exercise
+
+Ask reception and the host what they expect to happen when a visitor signs out. [What does “closed” mean?](../black-teaming/elicitation-at-checkout.md) gives you role prompts, a visitor request and six records to check their predictions. Keep the team's first answers for the retest.
+
 ## Reading notes
 
 - The [FBI briefing on elicitation](https://ucr.fbi.gov/investigate/counterintelligence/elicitation-brochure) explains the concealed-purpose usage in counterintelligence.

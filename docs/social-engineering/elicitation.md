@@ -74,6 +74,8 @@ If you suspect that you shared something sensitive, use your organization's repo
 
 For a short team session, give the host [the visitor brief](elicitation_06-visitors.md) and give the analyst [the audit exercise](elicitation_08-investigation.md). Ask each to name the one piece of evidence they need from the other. The host knows what was approved. The analyst knows which object the service recorded.
 
+**Black Teaming exercise** · [What does “closed” mean?](../black-teaming/elicitation-at-checkout.md) gives reception, the visit host and the CSIRT 30 minutes to test a checkout decision against badge and document permissions.
+
 ## Sources and related cases
 
 - [FBI, *Elicitation*](https://ucr.fbi.gov/investigate/counterintelligence/elicitation-brochure) and the FBI Office of Private Sector brief *Eliciting Corporate Information* cover conversational cues and ways to respond.
