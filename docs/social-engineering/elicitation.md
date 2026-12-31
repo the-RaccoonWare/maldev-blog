@@ -1,4 +1,6 @@
-# Elicitation: the detail you almost corrected
+# Elicitation 01 · The detail you almost corrected
+
+**Part 01 of 08** · [Series guide](#choose-a-path-through-the-series)
 
 The part of the conversation I would put in the incident report lasted about three seconds.
 
@@ -29,119 +31,56 @@ The announcement establishes a release month. Your correction connects a differe
 
 The DCSA briefing makes a useful point about **aggregation**. Several details can tell a story that none of them tells alone. An internal review should ask what the conversation added to information that was already available. That is a more useful question than whether any one sentence sounded secret.
 
-## Recognize the urge to answer
-
-The technique names in elicitation briefings are helpful vocabulary for a debrief. In the moment, it is often easier to notice your own reaction.
-
-| What you catch yourself thinking | Pattern you may recognize | A reply you can actually use |
-| --- | --- | --- |
-| “That is wrong. I should fix it.” | Assumption or deliberate error | “The announcement is the source I can point you to.” |
-| “Neither of those numbers is right.” | Bracketing, where someone suggests a range | “I can only discuss published figures.” |
-| “They told me about their project. I owe them the same.” | Reciprocity | “Thanks for sharing that. I can talk about our published results.” |
-| “I should prove I know what I'm talking about.” | Flattery or skepticism | “I can explain the method using a public example.” |
-| “They repeated the last word. Maybe I was unclear.” | Word echo | “Was there something in the talk you wanted me to clarify?” |
-
-A colleague might repeat a word because the room is noisy. A journalist may ask for a range because you have just declined to give an exact figure. Neither observation establishes intent. Pay attention to the information at stake and whether the person respects a clear limit.
-
 The CDSE guide *Accidental Conversations* makes a useful distinction between a **pull** and a **push**. In a pull, you feel invited to fill a gap. In a push, the other person supplies a detail and you feel like correcting it. Back at the coffee machine, April came from the other person. The word *pilot* came from you.
 
 Try underlining only the words you added. It is a quick way to see what the other person learned, even if they did most of the talking.
 
-## Keep the conversation useful
+## Replay those three seconds
 
-A common awareness exercise asks people to spot the moment a conversation becomes suspicious. I prefer a smaller question. **Which part of my answer could I show everyone in this room?**
+Imagine you are taking notes at the next table. Which line would you be comfortable signing your name to?
 
-```mermaid
-flowchart TD
-    A["Pause before confirming a detail"] --> B{"Is this exact detail public?"}
-    B -->|Yes| C["Point to the published source"]
-    B -->|No or unsure| D{"Can you verify authorization?"}
-    D -->|Yes| E["Continue in the approved channel"]
-    D -->|No| F["Leave the detail unconfirmed"]
-    F --> G["Offer a public example or end the exchange"]
-```
-
-If you are speaking at an event, keep a link to the public slides handy. That gives you somewhere useful to send people. If someone genuinely needs a private answer for work, the relevant project owner can check the request through an established channel.
-
-A relaxed manner, a long conversation and good rapport tell you very little about what a person is entitled to know. There is no need to diagnose their motives before deciding what you can share.
-
-## The morning after a site visit
-
-Imagine you hosted a supplier yesterday. You showed a dashboard using synthetic data. This morning a familiar name appears in your inbox.
-
-> “Could you send over the dashboard from yesterday? I'd like to show my team.”
-
-You remember promising to send *something*. The meeting notes say “share demo slides.” The attachment suggested by your mail client is a workbook with a very similar name. Which one would you send?
-
-```mermaid
-flowchart TD
-    A["Demo slides promised"] --> C{"Which item is ready to send?"}
-    B["Supplier asks for the dashboard"] --> C
-    C -->|Slide deck| D{"Approved version and audience?"}
-    C -->|Workbook or live link| E["Hold the request for review"]
-    D -->|Unclear| E
-    D -->|Yes| F["Share the approved deck"]
-    E --> G["Ask the data owner to confirm scope"]
-```
-
-I would open the approved copy of the slides and check who may receive it. A workbook can contain source data behind a chart. A live link can expose tomorrow's data as well as today's. Even if all three look identical on screen, they give the recipient very different things.
-
-**Before the visit**, agree with the data owner on a copy guests can take away and who else may see it. **During the demo**, name that copy when you promise a follow-up. **Afterwards**, check the actual file and recipients against that agreement. If you have already sent the wrong item, report it promptly with the file version, recipients and time.
-
-If the deck is cleared for attendees only, you can say something like this.
-
-> “I can send you the demo slides for your own reference. Let me check what we can share with the wider team.”
-
-The same distinction comes up in [what a badge event can prove](../black-teaming/badge-and-door.md). A record can answer one question very well while leaving the next one open.
-
-## Field note: what would you tell the CSIRT?
-
-Back at the conference, a speaker gets a follow-up message. Read the fictional records in order and decide what, if anything, was disclosed.
-
-| Time (UTC) | Record | Observation |
-| --- | --- | --- |
-| 10:00 | Published slides | A service is described as available in two regions. The slides give no customer names. |
-| 10:35 | Speaker's recollection | During a break, the speaker remembers saying “We haven't announced who joined the trial.” |
-| 11:10 | Follow-up message | The sender names a customer and asks for confirmation. |
-| 11:14 | Outgoing reply | The speaker sends a link to the public slides. |
-| 11:20 | Internal report | The speaker asks security to review the exchange. |
-
-**Before opening the answer**, write down the most important distinction between the 10:35 conversation and the 11:10 message.
-
-??? example "Compare your assessment"
-
-    The only customer name in the available records came from the sender. The speaker's reply did not confirm it. A report stating that the speaker disclosed a customer name would reverse the direction of the evidence.
-
-    The remembered sentence may have confirmed that a trial existed. Check whether the organization had announced the trial before 10:35. The public slides alone cannot settle that question. The recollection is also less precise than the preserved message.
-
-    A reasonable initial assessment is “Possible confirmation of an unpublished trial. No customer identity confirmed in the available correspondence. Purpose of the enquiry unknown.”
-
-## A report someone can act on
-
-If you think you disclosed something sensitive or the contact persists, use your organization's reporting channel promptly. You can report an uncertainty. You do not need to resolve it first.
-
-Here is how I would use the **five Ws** to write up the conference case. The last W is about why the team needs a report. The sender's motive can stay unknown.
-
-| Question | Entry in the case record |
+| Line in the report | Basis for the statement |
 | --- | --- |
-| **Who** introduced the name? | The sender named a customer in the follow-up. The speaker replied with a link. |
-| **What** might have been disclosed? | The speaker recalls mentioning a trial. The speaker did not confirm the name in writing. |
-| **Where** did each exchange happen? | The conversation took place during a conference break. The later exchange is preserved in the message thread. |
-| **When** did it happen? | Around 10:35 UTC from memory. The messages are timestamped 11:10 and 11:14 UTC. |
-| **Why** does this need review? | The slides do not mention a trial. Can the project owner check whether it was public by 10:35 UTC? |
+| The other attendee mentioned April. | An observation, if you heard it yourself. |
+| The speaker connected April to a pilot. | A second observation. Record the speaker separately. |
+| The pilot ran in April. | An assumption. A date can belong to a plan that never happened. |
+| The attendee set out to obtain the schedule. | An attribution of intent. This exchange alone cannot settle it. |
 
-Attach the original thread and the version of the slides shown that day through the approved case system. If you remember the gist of a sentence, write it as a paraphrase. Quotation marks make a rough memory look like a transcript.
+Now change a single fact. A release note published last week explicitly lists an April pilot. The words spoken over coffee stay the same. What changes in your report?
 
-For a team exercise, ask two people to review the same case independently. Give one the slides and the correspondence. Give the other the speaker's recollection as well. Compare the findings. Which conclusions changed, and which stayed the same?
+??? example "Compare the two versions"
 
-That is the skill worth practicing over coffee. You can be generous with what you know and precise about what you are free to share.
+    In the first version there is a possible disclosure to check with the project owner. In the second, the same claim was already public. Preserve the earlier release note, including its publication time. Check that it describes the same product and pilot. A screenshot taken after the conference may show a later edit.
+
+    In both versions the attendee's intent remains unknown. You can resolve the question about the schedule without resolving the question about the person.
+
+## Choose a path through the series
+
+All cases are fictional. The conference story follows one sentence from memory into an incident record. The supplier story follows a file from a demo into an audit log. Both ask the same question. **What changed hands, and how would we know?**
+
+| Part | Field note | What you will work with |
+| --- | --- | --- |
+| 01 | The detail you almost corrected | A public announcement and a spoken correction |
+| 02 | [The psychology of answering](elicitation_02-psychology.md) | Four reasons to keep talking and a calibration exercise |
+| 03 | [Recognizing 17 conversational patterns](elicitation_03-techniques.md) | A field guide to the vocabulary in the training material |
+| 04 | [Rapport and the change of subject](elicitation_04-rapport.md) | A conversation mapped by topic, permission and evidence |
+| 05 | [Information aggregation in SQL](elicitation_05-aggregation.md) | A reproducible SQLite exercise with two publication histories |
+| 06 | [Visitor access beyond the front desk](elicitation_06-visitors.md) | A visitor brief, a file handoff and a SharePoint audit trail |
+| 07 | [Practicing counter-elicitation](elicitation_07-counter-elicitation.md) | A three-person drill with a scoring sheet |
+| 08 | [Investigating a disclosure](elicitation_08-investigation.md) | A five-W report and a Python lab for testing a timeline |
+
+If you suspect that you shared something sensitive, use your organization's reporting channel promptly. [The incident walkthrough](elicitation_08-investigation.md) shows what to record while the conversation is fresh.
+
+For a short team session, give the host [the visitor brief](elicitation_06-visitors.md) and give the analyst [the audit exercise](elicitation_08-investigation.md). Ask each to name the one piece of evidence they need from the other. The host knows what was approved. The analyst knows which object the service recorded.
 
 ## Sources and related cases
 
-- Federal Bureau of Investigation, [*Elicitation*](https://ucr.fbi.gov/investigate/counterintelligence/elicitation-brochure), particularly the discussion of conversational cues and deflection.
-- FBI Office of Private Sector, *Eliciting Corporate Information*, one-page awareness brief.
-- Defense Counterintelligence and Security Agency, *Elicitation* (2021), on aggregation and handling unexpected enquiries. See also the [DCSA counterintelligence guide, page 5](https://www.dcsa.mil/Portals/128/Documents/CI/DCSA%20Outreach%20Pamphlet_CIBestPracticesBook_2024.pdf#page=5).
-- Center for Development of Security Excellence, [*Accidental Conversations*](https://www.cdse.edu/Portals/124/Documents/jobaids/ci/Accidental-Conversations.pdf#page=5) (June 2025), on the direction of information in a conversation.
-- Federal Bureau of Investigation, [*Visitors: Risks & Mitigations*](https://www.fbi.gov/file-repository/counterintelligence/risks-mitigations-of-visitors-brochure.pdf), on preparing hosts and handling follow-up requests.
+- [FBI, *Elicitation*](https://ucr.fbi.gov/investigate/counterintelligence/elicitation-brochure) and the FBI Office of Private Sector brief *Eliciting Corporate Information* cover conversational cues and ways to respond.
+- [CDSE, *Accidental Conversations* (June 2025)](https://www.cdse.edu/Portals/124/Documents/jobaids/ci/Accidental-Conversations.pdf), especially the discussion of information flowing in either direction on printed page 4.
+- [DCSA, *Elicitation* (2021)](https://www.dcsa.mil/Portals/91/Documents/CI/DCSA-CI_Elicitation_2021.pdf) covers aggregation and unexpected enquiries. See also the [DCSA counterintelligence guide, page 5](https://www.dcsa.mil/Portals/128/Documents/CI/DCSA%20Outreach%20Pamphlet_CIBestPracticesBook_2024.pdf#page=5).
 
-Continue with [help desk impersonation](help-desk-recovery.md) or [a payment change with two approvals](payment-change.md).
+For two other decisions under pressure, try [help desk impersonation](help-desk-recovery.md) or [a payment change with two approvals](payment-change.md).
+
+---
+
+[The psychology of answering →](elicitation_02-psychology.md)
