@@ -12,7 +12,7 @@ For this exercise, **tailgating** means a second person enters on the same openi
 
 An anti-passback rule concerns reuse of a credential. It does not provide an independent count of people. If the reader sees one presentation, a second crossing may never produce a second badge record. Decide in advance who or what can observe a crossing, and who should receive the report.
 
-## The two objects on the table
+## The two STL files and the printed exhibits
 
 ![Two exercise exhibits against a light background. The red model has a tapered end and the dark model has an upright end.](exercise-exhibits.png)
 
@@ -25,11 +25,33 @@ Keep the picture with the controller until the evidence round. The controller's 
 | A · red | `Federkeil.stl` | `889b2a74afae` | What did you actually observe, and when? |
 | B · dark | `Federwinkel.stl` | `348cf1a91bfc` | Which independent record would you need before reporting an effect on access? |
 
-The controller shows the same picture with two reports and changes only the accompanying report. This tests whether a recognizable object biases the team's conclusion. Neither the file nor the image establishes that anyone used a device or that a door failed.
+### Read the files before the session
+
+Both supplied files are binary STL meshes. The two parts have different profiles. In the reference image, **Federkeil** has a sloping end and **Federwinkel** has a raised, angular end. Both show a connecting section with several bends. The colors belong to this illustration. A grey copy of A is still A.
+
+| Local source | File size in bytes | Triangles | Physical exhibit label |
+| --- | ---: | ---: | --- |
+| `Federkeil.stl` | 202,284 | 4,044 | PA-01 |
+| `Federwinkel.stl` | 156,484 | 3,128 | PA-02 |
+
+If you hold the source files, open each in a local 3D viewer and match its profile to the reference image. Compare the digest prefix using `sha256sum Federkeil.stl Federwinkel.stl` on Linux or `Get-FileHash -Algorithm SHA256 -Path .\Federkeil.stl, .\Federwinkel.stl` in PowerShell. A mismatch means the bytes differ. A new export of the same shape can have a different digest.
+
+A file fingerprint identifies a digital copy. To identify a physical print, give it its own exhibit number and record who supplied it. Keep the two identifiers in separate fields. A visual match alone cannot establish which file produced a particular object or how the object behaved.
+
+### Use the prints in the evidence round
+
+Before the session, put each available print in a separate transparent bag labelled PA-01 or PA-02. Keep both at the exercise table. If you have only the rendering, mark the record *image only* and skip the physical inventory.
+
+1. **Identify.** Give the observer the render and one bag at a time. Ask them to describe a visible feature and match the object to a model without relying on color. Record any uncertainty.
+2. **Document.** Have a second participant record the exercise ID, exhibit ID, source of the report, time received and custodian. Separate observations made at the table from statements on the scenario cards.
+3. **Decide.** Read the two reports in the 12–18 minute round below. Ask which report needs a Facilities response and which fact justifies that decision. Keep the two bags in view as you swap the reports.
+4. **Reconcile.** At closeout, check each bag against the inventory and record its return. A missing exhibit is an inventory discrepancy. Establish the door state independently.
+
+For example, an observer could write *“14:12 UTC · PA-02 received from the controller in a labelled bag. Its raised end matches the dark object in the rendering. No observation places this specimen at the reported opening.”* That record preserves the useful comparison without inventing a cause for the fault.
 
 !!! warning "Exercise boundary"
 
-    Use a marked line in a training room, consenting participants and a fictional event feed. Keep the models on the evidence table as images. Do not install anything on a door, interfere with locking hardware or obstruct an exit. Stop if an uninvolved person enters the exercise, a safety concern arises or a real incident is reported. Facilities handles real door faults through the site's normal procedure.
+    Use a marked line in a training room, consenting participants and a fictional event feed. Keep images and any bagged prints on the evidence table. Do not install anything on a door, interfere with locking hardware or obstruct an exit. Stop if an uninvolved person enters the exercise, a safety concern arises or a real incident is reported. Facilities handles real door faults through the site's normal procedure.
 
 ## Run the test in 25 minutes
 
@@ -59,14 +81,14 @@ Read the claims back and give people an opportunity to correct them. If somebody
 
 ## Minutes 12–18 · Did the boundary return to a secure state?
 
-Hand out the picture and two reports, one at a time. Both are fictional.
+Use the exhibit procedure above. Give the observer the picture and any bagged prints, then read the two fictional reports one at a time. Keep the decision column with the controller.
 
 | Report | Evidence available | Decision |
 | --- | --- | --- |
 | A | Someone recognizes the red object in a picture. Its time and location are unknown. | Record the observation and its limits. There is no evidence linking the object to this crossing. |
 | B | Someone reports an object resembling the dark model. The door contact says *closed*. Facilities has an unresolved fault report for that opening. | Escalate the fault to Facilities. Keep verification pending until the responsible team confirms the secured state. The cause remains open. |
 
-Now swap the colors and repeat the decision. If the verdict changes, ask which evidence changed with it. A useful report names the affected boundary, the observation time, the source and the owner of the next check.
+Now associate PA-01 with the second report and PA-02 with the first. Keep the fault record unchanged and repeat the decision. If the verdict changes, ask which evidence changed with it. A useful report names the affected boundary, the observation time, the source and the owner of the next check.
 
 ```mermaid
 flowchart TD
