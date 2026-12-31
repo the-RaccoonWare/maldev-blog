@@ -13,14 +13,14 @@ theme:
   icon:
     repo: fontawesome/brands/github
   palette:
-    - scheme: slate
-      toggle:
-        icon: material/weather-sunset
-        name: Switch to Synthwave
     - scheme: synthwave
       toggle:
         icon: octicons/moon-24
-        name: Switch to dark mode
+        name: Switch to Dark
+    - scheme: slate
+      toggle:
+        icon: material/weather-sunset
+        name: Switch to Cyberpunk
 
   features:
     - content.code.copy
@@ -33,7 +33,7 @@ theme:
     - search.suggest
 
 extra_css:
-  - custom.css?v=topics-2
+  - custom.css?v=hero-3
   - syntax.css
   - search-preview.css
 
