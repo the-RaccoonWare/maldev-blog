@@ -14,6 +14,8 @@ Use the [website](https://raccoonwa.re/) to search across articles, or browse th
 | Red Teaming | [Browse notes](https://raccoonwa.re/#redteaming) | [docs/Redteaming](docs/Redteaming/) |
 | MalDev | [Coming soon](https://raccoonwa.re/#maldev) | — |
 | Cheat Sheets | [Browse references](https://raccoonwa.re/#cheatsheets) | [docs/cheatsheets](docs/cheatsheets/) |
+| Social Engineering | [Browse cases](https://raccoonwa.re/#social-engineering) | [docs/social-engineering](docs/social-engineering/) |
+| Black Teaming | [Browse exercises](https://raccoonwa.re/#black-teaming) | [docs/black-teaming](docs/black-teaming/) |
 
 ## Preview locally
 

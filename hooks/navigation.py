@@ -10,7 +10,8 @@ LABELS = {
     "evasion": "Defense Evasion",
 }
 ORDER = ["README.md", "field-notes.md", "Red Teaming", "MalDev", "Cheat Sheets",
-         "Tactics & Techniques", "Active Directory", "Cloud", "Containers",
+         "Social Engineering", "Black Teaming", "Tactics & Techniques",
+         "Active Directory", "Cloud", "Containers",
          "CI/CD & DevOps", "Databases", "Command & Control", "Methodology", "DISCLAIMER.md"]
 
 

@@ -176,6 +176,24 @@ body[data-md-color-scheme] {
 .rw-card-label { font: 700 clamp(.95rem, 1.65vw, 1.2rem)/1.25 var(--display); letter-spacing: -.04em }
 .rw-card small { display: block; margin-top: .42rem; color: var(--subtle); font: .67rem var(--mono) }
 .rw-card svg { fill: currentColor; width: 1.12rem; margin-left: auto; color: var(--tone) }
+.rw-amber { --tone: #ffba65 }
+.rw-mint { --tone: #5af5bb }
+.rw-card .rw-topic-icon {
+  flex: 0 0 auto;
+  width: clamp(2.75rem, 7vw, 4.1rem);
+  margin: 0 .4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 .42rem color-mix(in srgb, currentColor 50%, transparent));
+}
+@media (min-width: 45.01em) {
+  .rw-topics .rw-cards { grid-template-columns: repeat(6, minmax(0, 1fr)) }
+  .rw-topics .rw-card { grid-column: span 2 }
+  .rw-topics .rw-card:nth-child(n+4) { grid-column: span 3 }
+}
 .rw-card:hover, .rw-card:focus-visible { border-color: var(--tone); transform: translateY(-2px) }
 .rw-topic-heading {
   display: flex;
