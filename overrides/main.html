@@ -1,5 +1,19 @@
 {% extends "base.html" %}
 
+{% block extrahead %}
+  {{ super() }}
+  <script>
+    // Material restores by index. Preserve the saved theme when the palette is reordered.
+    (() => {
+      const saved = __md_get("__palette");
+      if (!saved?.color?.scheme) return;
+      const schemes = {{ config.theme.palette | map(attribute="scheme") | list | tojson }};
+      const index = schemes.indexOf(saved.color.scheme);
+      if (index >= 0 && index !== saved.index) __md_set("__palette", { ...saved, index });
+    })();
+  </script>
+{% endblock %}
+
 {% block content %}
   {{ super() }}
   {% if page and page.url == 'cheatsheets/powershell-cheatsheet/' %}

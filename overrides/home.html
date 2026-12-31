@@ -1,6 +1,6 @@
 {% extends "main.html" %}
 
-{% block htmltitle %}<title>{{ config.site_name }} | Red Teaming &amp; MalDev</title>{% endblock %}
+{% block htmltitle %}<title>{{ config.site_name }} | Red Teaming, Black Teaming &amp; MalDev</title>{% endblock %}
 
 {% block extrahead %}
   {{ super() }}
@@ -31,7 +31,10 @@
         <div class="rw-wrap">
           <div class="rw-copy">
             <div class="rw-kicker"><span aria-hidden="true">&gt;_</span> Security research blog</div>
-            <h1 id="red-teaming-maldev">Red Teaming<br>&amp; <span>MalDev</span></h1>
+            <h1 id="red-teaming-maldev" aria-label="Red Teaming, Black Teaming and MalDev">
+              Red<span class="rw-slash" aria-hidden="true">/</span>Black Teaming<br>
+              &amp; <span class="rw-maldev">MalDev</span>
+            </h1>
             {{ page.content.split('</h1>')[-1] }}
             <div class="rw-actions">
               <a class="rw-primary" href="#topics">Browse topics {% include ".icons/octicons/arrow-down-16.svg" %}</a>
