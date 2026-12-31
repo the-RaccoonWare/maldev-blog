@@ -63,10 +63,14 @@ Suppose the speaker set a limit during the break and the follow-up asks for exac
 
 For a deeper comparison of witness accounts and service records, see [what a badge event can prove](../black-teaming/badge-and-door.md).
 
+## Take the interviewer’s seat
+
+In [the practical exercise](elicitation_04a-interview-lab.md), a host remembers sending “the dashboard”. Follow the interview from that ambiguous phrase to two separate records, then use a design workshop to turn the host's account into testable requirements.
+
 ## Reading notes
 
 Compare the opening and closing scenes of [CDSE, *Accidental Conversations* (June 2025)](https://www.cdse.edu/Portals/124/Documents/jobaids/ci/Accidental-Conversations.pdf) with the topic changes in the *Elicitation Process* illustration. The two tracks and three review passes above form a retrospective exercise. The [visitor case](elicitation_06-visitors.md) applies the same test to a document.
 
 ---
 
-[← Recognizing 17 conversational patterns](elicitation_03-techniques.md) · [Series guide](elicitation.md#choose-a-path-through-the-series) · [Information aggregation in SQL →](elicitation_05-aggregation.md)
+[← Recognizing 17 conversational patterns](elicitation_03-techniques.md) · [Series guide](elicitation.md#choose-a-path-through-the-series) · [How to run a debrief →](elicitation_04a-interview-lab.md)

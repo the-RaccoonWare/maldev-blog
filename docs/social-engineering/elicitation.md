@@ -64,6 +64,7 @@ All cases are fictional. The conference story follows one sentence from memory i
 | 02 | [The psychology of answering](elicitation_02-psychology.md) | Four reasons to keep talking and a calibration exercise |
 | 03 | [Recognizing 17 conversational patterns](elicitation_03-techniques.md) | A field guide to the vocabulary in the training material |
 | 04 | [Rapport and the change of subject](elicitation_04-rapport.md) | A conversation mapped by topic, permission and evidence |
+| 04A | [How to run a debrief](elicitation_04a-interview-lab.md) | A worked interview, an evidence check and four acceptance tests |
 | 05 | [Information aggregation in SQL](elicitation_05-aggregation.md) | A reproducible SQLite exercise with two publication histories |
 | 06 | [Visitor access beyond the front desk](elicitation_06-visitors.md) | A visitor brief, a file handoff and a SharePoint audit trail |
 | 07 | [Practicing counter-elicitation](elicitation_07-counter-elicitation.md) | A three-person drill with a scoring sheet |
