@@ -35,4 +35,8 @@ A useful finding might read “Reception cannot tell whether checkout revoked a 
 
 Measure the time to assign an owner and the time to verify the final state. A fast acknowledgement and a verified resolution answer different questions.
 
+## Add a conversation to the exercise
+
+In [Elicitation in Black Teaming](elicitation-at-checkout.md), the host assumes that returning a badge also ends access to the demo PDF. Run the interviews before showing the log entries, then compare the team's predictions with the recorded decisions.
+
 **Further reading** · [NIST SP 800-115, assessment planning and rules of engagement](https://csrc.nist.gov/pubs/sp/800/115/final) · [What a badge event can prove](badge-and-door.md)
