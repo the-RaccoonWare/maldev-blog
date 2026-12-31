@@ -33,11 +33,12 @@ theme:
     - search.suggest
 
 extra_css:
-  - custom.css?v=hero-3
+  - custom.css?v=sections-1
   - syntax.css
   - search-preview.css
 
 extra_javascript:
+  - navigation.js?v=sections-1
   - syntax.js
   - search-preview.js?v=topics-2
 

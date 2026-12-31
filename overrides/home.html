@@ -7,10 +7,14 @@
   <link rel="preload" href="{{ 'assets/rw/skyline.webp' | url }}" as="image">
 {% endblock %}
 
-{% macro directory(items) %}
+{% import "partials/topics.html" as menu with context %}
+{% macro directory(items, folder=none) %}
   {% for item in items if item.is_section %}
-    <details>
-      <summary>{{ item.title | e }}</summary>
+    <details{% if folder %} id="{{ menu.target(folder, item) }}"{% endif %}>
+      <summary>
+        {{ menu.icon(menu.icons.get(item.title, 'folder-outline')) }}
+        {{ item.title | e }}{{ menu.icon('chevron-down') }}
+      </summary>
       {{ directory(item.children) }}
     </details>
   {% endfor %}
@@ -50,64 +54,42 @@
         </div>
       </section>
 
-      {% set topics = [
-        ('Redteaming', 'Red Teaming', 'red'),
-        ('maldev', 'MalDev', 'cyan'),
-        ('cheatsheets', 'Cheat Sheets', 'purple'),
-        ('social-engineering', 'Social Engineering', 'amber'),
-        ('black-teaming', 'Black Teaming', 'mint')
-      ] %}
-      {% set groups = {} %}
-      {% for folder, title, tone in topics %}
-        {% set entries = [] %}
-        {% for entry in nav.pages if entry.file.src_uri.startswith(folder ~ '/') %}
-          {% set _ = entries.append(entry) %}
-        {% endfor %}
-        {% set _ = groups.update({folder: entries}) %}
-      {% endfor %}
-
-      <section class="rw-wrap rw-topics" id="topics" aria-labelledby="topics-heading">
-        <div class="rw-topic-heading">
-          <h2 id="topics-heading"><span aria-hidden="true">//</span> Topics</h2>
-          <a href="{{ 'field-notes/' | url }}">Field Notes {% include ".icons/octicons/arrow-right-24.svg" %}</a>
-        </div>
-        <div class="rw-cards">
-          {% for folder, title, tone in topics %}
-            {% set count = groups[folder] | length %}
-            <a class="rw-card rw-{{ tone }}" href="#{{ folder | lower }}">
-              {% if folder in ['social-engineering', 'black-teaming'] %}
-                <svg class="rw-topic-icon" viewBox="0 0 64 64" aria-hidden="true">
-                  {% if folder == 'social-engineering' %}
-                    <path d="M37 33H22L11 42v-9H8a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3h29a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3ZM16 19h13m-13 6h8"/>
-                    <path d="M47 22h9a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3h-3v9l-12-9H28a3 3 0 0 1-3-3v-3"/>
-                  {% else %}
-                    <path d="M6 54h52M13 54V11h29v11M21 54V19h13v9m-6 7h1"/>
-                    <path d="M46 26q6 5 13 6v7q0 12-13 18-13-6-13-18v-7q7-1 13-6ZM40 41l4 4 8-9"/>
-                  {% endif %}
-                </svg>
-              {% else %}
-                <span class="rw-art" aria-hidden="true"></span>
-              {% endif %}
-              <span class="rw-card-label">{{ title }}
-                <small>{% if count %}{{ count }} {{ 'entry' if count == 1 else 'entries' }}{% else %}Coming soon{% endif %}</small>
-              </span>
-              {% include ".icons/octicons/arrow-right-24.svg" %}
-            </a>
-          {% endfor %}
-        </div>
-        {% for folder, title, tone in topics %}
-          <section class="rw-index rw-{{ tone }}" id="{{ folder | lower }}" tabindex="-1">
-            <h2>{{ title }} <a href="#topics">Close ×</a></h2>
-            {% if groups[folder] %}
-              {% for group in nav if group.is_section and group.title == title %}
-                {{ directory(group.children) }}
+      {% for heading, links in [('Topics', menu.topics), ('Resources', menu.resources)] %}
+        {% set anchor = heading | lower %}
+        <section class="rw-wrap rw-topics" id="{{ anchor }}" aria-labelledby="{{ anchor }}-heading">
+          <h2 id="{{ anchor }}-heading"><span aria-hidden="true">//</span> {{ heading }}</h2>
+          <div class="rw-cards">
+            {% for folder, title, tone, glyph in links %}
+              {% set entries = [] %}
+              {% for entry in nav.pages if entry.file.src_uri.startswith(folder ~ '/') %}
+                {% set _ = entries.append(entry) %}
               {% endfor %}
-            {% else %}
-              <p class="md-typeset">Our first {{ title }} lab notes are coming soon.</p>
-            {% endif %}
-          </section>
-        {% endfor %}
-      </section>
+              <a class="rw-card rw-{{ tone }}" href="{{ menu.href(folder) }}">
+                {{ menu.icon(glyph) }}
+                <span class="rw-card-label">{{ title }}
+                  <small>
+                    {%- if folder == 'field-notes' -%}Investigations
+                    {%- elif entries -%}{{ entries | length }} {{ 'entry' if entries | length == 1 else 'entries' }}
+                    {%- else -%}Coming soon
+                    {%- endif -%}
+                  </small>
+                </span>
+                {{ menu.icon('arrow-right') }}
+              </a>
+            {% endfor %}
+          </div>
+          {% for folder, title, tone, glyph in links if folder != 'field-notes' %}
+            <section class="rw-index rw-{{ tone }}" id="{{ menu.target(folder) }}" tabindex="-1">
+              <h2>{{ title }} <a href="#{{ anchor }}">Close ×</a></h2>
+              {% if menu.sections.get(title) %}
+                {{ directory(menu.sections[title], folder) }}
+              {% else %}
+                <p class="md-typeset">Our first {{ title }} lab notes are coming soon.</p>
+              {% endif %}
+            </section>
+          {% endfor %}
+        </section>
+      {% endfor %}
 
       {% set projects = [
         ('RaccoonsDen', 'RaccoonsDen', 'den', 'cyan',
