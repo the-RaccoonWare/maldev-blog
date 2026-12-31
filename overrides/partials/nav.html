@@ -1,0 +1,57 @@
+{% import "partials/topics.html" as menu with context %}
+{% import "partials/nav-item.html" as item with context %}
+
+{# Use the built-in page renderer so each active page keeps its table of contents. #}
+{% set page_icons = {'README.md': 'home-outline', 'field-notes.md': 'notebook-outline', 'DISCLAIMER.md': 'information-outline'} %}
+{% for entry in nav if entry.is_page and entry.file.src_uri in page_icons %}
+  {% set _ = entry.meta.setdefault('icon', 'material/' ~ page_icons[entry.file.src_uri]) %}
+{% endfor %}
+
+{# Keep the Material drawer and nested menus. Only the first level is grouped. #}
+<nav class="md-nav md-nav--primary rw-tree" aria-label="{{ lang.t('nav') }}" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a class="md-nav__button md-logo" href="{{ nav.homepage.url | url }}" aria-label="{{ config.site_name | e }}" data-md-component="logo">
+      {% include "partials/logo.html" %}
+    </a>
+    {{ config.site_name }}
+  </label>
+  {% if config.repo_url %}
+    <div class="md-nav__source">{% include "partials/source.html" %}</div>
+  {% endif %}
+  <ul class="md-nav__list" data-md-scrollfix>
+    {{ item.render(nav.homepage, '__nav_home', 1) }}
+    {% for heading, links in [('Topics', menu.topics), ('Resources', menu.resources)] %}
+      <li class="rw-divider">{{ heading }}</li>
+      {% for folder, title, tone, glyph in links %}
+        {% set path = '__nav_' ~ (folder | lower | replace('-', '_')) %}
+        {% set group = nav.items | selectattr('title', 'equalto', title) | first %}
+        {% if group and group.is_section %}
+          <li class="rw-root rw-{{ tone }} md-nav__item md-nav__item--nested{% if group.active %} md-nav__item--active{% endif %}">
+            <input class="md-nav__toggle md-toggle" type="checkbox" id="{{ path }}" {% if group.active %}checked{% endif %}>
+            <label class="md-nav__link" for="{{ path }}" id="{{ path }}_label" tabindex="0">
+              {{ menu.icon(glyph) }}<span class="md-ellipsis">{{ title }}</span><span class="md-nav__icon md-icon"></span>
+            </label>
+            <nav class="md-nav" data-md-level="1" aria-labelledby="{{ path }}_label" aria-expanded="{{ group.active | tojson }}">
+              <label class="md-nav__title" for="{{ path }}"><span class="md-nav__icon md-icon"></span>{{ title }}</label>
+              <ul class="md-nav__list" data-md-scrollfix>
+                {% for child in group.children %}
+                  {{ item.render(child, path ~ '_' ~ loop.index, 2, group) }}
+                {% endfor %}
+              </ul>
+            </nav>
+          </li>
+        {% elif group %}
+          {{ item.render(group, path, 1) }}
+        {% else %}
+          <li class="md-nav__item rw-root rw-{{ tone }}">
+            <a class="md-nav__link" href="{{ menu.href(folder) }}">{{ menu.icon(glyph) }}{{ title }} <small>Coming soon</small></a>
+          </li>
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+    {% set known = (menu.topics + menu.resources) | map(attribute=1) | list %}
+    {% for entry in nav if entry != nav.homepage and entry.title not in known %}
+      {{ item.render(entry, '__nav_extra_' ~ loop.index, 1) }}
+    {% endfor %}
+  </ul>
+</nav>

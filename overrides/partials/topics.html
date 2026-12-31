@@ -1,0 +1,32 @@
+{# Shared by the header, drawer and homepage. The folder names keep existing deep links stable. #}
+{% set topics = [
+  ('Redteaming', 'Red Teaming', 'red', 'radar'),
+  ('black-teaming', 'Black Teaming', 'mint', 'fingerprint'),
+  ('maldev', 'MalDev', 'cyan', 'chip')
+] %}
+{% set resources = [
+  ('social-engineering', 'Social Engineering', 'amber', 'forum-outline'),
+  ('cheatsheets', 'Cheat Sheets', 'purple', 'console'),
+  ('field-notes', 'Field Notes', 'blue', 'notebook-outline')
+] %}
+{% set sections = {} %}
+{% for group in nav if group.is_section %}
+  {% set _ = sections.update({group.title: group.children}) %}
+{% endfor %}
+{% set icons = {
+  'Tactics & Techniques': 'crosshairs-gps', 'Active Directory': 'file-tree',
+  'Cloud': 'cloud-outline', 'Containers': 'cube-outline', 'CI/CD & DevOps': 'source-branch',
+  'Databases': 'database-outline', 'Command & Control': 'server-network',
+  'Methodology': 'clipboard-text-outline', 'Physical Access': 'door-open'
+} %}
+{% macro icon(name) -%}
+  <span class="rw-glyph" aria-hidden="true">{% include ".icons/material/" ~ name ~ ".svg" %}</span>
+{%- endmacro %}
+{% macro target(folder, child) -%}
+  {{ folder | lower }}{% if child %}-{{ child.title | lower | replace(' & ', '-') | replace(' ', '-') | replace('/', '-') }}{% endif %}
+{%- endmacro %}
+{% macro href(folder) -%}
+  {%- if folder == 'field-notes' -%}{{ 'field-notes/' | url }}
+  {%- else -%}{{ nav.homepage.url | url }}#{{ target(folder) }}
+  {%- endif -%}
+{%- endmacro %}
