@@ -12,7 +12,16 @@ LABELS = {
 ORDER = ["README.md", "field-notes.md", "Red Teaming", "MalDev", "Cheat Sheets",
          "Social Engineering", "Black Teaming", "Tactics & Techniques",
          "Active Directory", "Cloud", "Containers",
-         "CI/CD & DevOps", "Databases", "Command & Control", "Methodology", "DISCLAIMER.md"]
+         "CI/CD & DevOps", "Databases", "Command & Control", "Methodology",
+         "Physical Access", "Elicitation", "Exercises & Cases", "DISCLAIMER.md"]
+
+BLACK_TEAMING = {
+    "badge-and-door.md": "Physical Access",
+    "elicitation-at-checkout.md": "Elicitation",
+    "elicitation-tradecraft.md": "Elicitation",
+    "joint-tabletop.md": "Exercises & Cases",
+    "sabotage-and-insider-threat.md": "Exercises & Cases",
+}
 
 
 def categories(path):
@@ -20,6 +29,8 @@ def categories(path):
     if folders == ["Redteaming", "TTPs", "lateral movement", "pivoting"]:
         folders.pop()
     labels = [LABELS.get(f, f.replace("-", " ").title()) for f in folders]
+    if folders == ["black-teaming"] and filename in BLACK_TEAMING:
+        labels.append(BLACK_TEAMING[filename])
     if folders == ["Redteaming", "active-directory"]:
         prefix = filename.split("-")[0]
         labels.append({
