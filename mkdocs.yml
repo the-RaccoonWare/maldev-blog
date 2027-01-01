@@ -32,6 +32,9 @@ theme:
     - search.share
     - search.suggest
 
+extra:
+  generator: false
+
 extra_css:
   - custom.css?v=drawer-1
   - syntax.css
