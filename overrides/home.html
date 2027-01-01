@@ -31,7 +31,7 @@
 {% block container %}
   <div class="rw-home md-content" data-md-component="content">
     <article class="md-content__inner">
-      <section class="rw-hero">
+      <section class="rw-hero" id="red-teaming-black-teaming-maldev" tabindex="-1">
         <div class="rw-wrap">
           <div class="rw-copy">
             <div class="rw-kicker"><span aria-hidden="true">&gt;_</span> Security research blog</div>
@@ -70,6 +70,7 @@
                   <small>
                     {%- if folder == 'field-notes' -%}Investigations
                     {%- elif entries -%}{{ entries | length }} {{ 'entry' if entries | length == 1 else 'entries' }}
+                    {%- elif folder == "maldev" -%}Reading guide
                     {%- else -%}Coming soon
                     {%- endif -%}
                   </small>
@@ -83,6 +84,8 @@
               <h2>{{ title }} <a href="#{{ anchor }}">Close ×</a></h2>
               {% if menu.sections.get(title) %}
                 {{ directory(menu.sections[title], folder) }}
+              {% elif folder == "maldev" %}
+                <p class="md-typeset"><a href="{{ menu.href(folder) }}">Open the malware analysis reading guide</a></p>
               {% else %}
                 <p class="md-typeset">Our first {{ title }} lab notes are coming soon.</p>
               {% endif %}
