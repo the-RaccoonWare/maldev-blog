@@ -81,6 +81,7 @@ hooks:
   - hooks/navigation.py
   - hooks/notes.py
   - hooks/seo.py
+  - hooks/collections_ui.py
   - hooks/verifyseo.py
 
 watch:
