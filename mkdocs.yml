@@ -33,12 +33,12 @@ theme:
     - search.suggest
 
 extra_css:
-  - custom.css?v=sections-1
+  - custom.css?v=drawer-1
   - syntax.css
   - search-preview.css
 
 extra_javascript:
-  - navigation.js?v=sections-1
+  - navigation.js?v=drawer-1
   - syntax.js
   - search-preview.js?v=topics-2
 
