@@ -1,53 +1,16 @@
 <header class="md-header rw-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
-    <label class="md-header__button md-icon" for="__drawer" aria-label="Menu">
+    <button class="rw-trigger md-icon" type="button" aria-label="Open menu"
+            aria-haspopup="dialog" aria-controls="rw-drawer" aria-expanded="false" hidden>
       {% include ".icons/material/menu.svg" %}
-    </label>
+    </button>
+    <noscript><a class="md-icon" aria-label="Topics" href="{{ nav.homepage.url | url }}#topics">
+      {% include ".icons/material/menu.svg" %}
+    </a></noscript>
     <a class="rw-brand" href="{{ nav.homepage.url | url }}" data-md-component="logo">
       <img src="{{ config.theme.logo | url }}" width="45" height="43" alt="">
       <span>Raccoon<b>Ware</b></span>
     </a>
-    {% import "partials/topics.html" as menu with context %}
-    {% set current = page.file.src_uri.split('/')[0] if page and page.file else '' %}
-    <div class="rw-sections">
-      {% for folder, title, tone, glyph in menu.topics %}
-        {% set children = menu.sections.get(title, []) %}
-        {% if children %}
-          <details class="rw-switch rw-{{ tone }}{% if current == folder %} rw-current{% endif %}" name="rw-sections">
-            <summary>{{ menu.icon(glyph) }}{{ title }}{{ menu.icon('chevron-down') }}</summary>
-            <div class="rw-pop" data-tree="__nav_{{ folder | lower | replace('-', '_') }}">
-              <a class="rw-all" href="{{ menu.href(folder) }}">{{ menu.icon(glyph) }}All {{ title }}{{ menu.icon('arrow-right') }}</a>
-              {% for child in children if child.is_section %}
-                <a data-category="{{ child.title | e }}" href="{{ nav.homepage.url | url }}#{{ menu.target(folder, child) }}">
-                  {{ menu.icon(menu.icons.get(child.title, 'folder-outline')) }}{{ child.title | e }}
-                </a>
-              {% endfor %}
-              {% for child in children if child.is_page %}
-                <a href="{{ child.url | url }}" {% if child == page %}aria-current="page"{% endif %}>
-                  {{ menu.icon('file-document-outline') }}{{ child.title | e }}
-                </a>
-              {% endfor %}
-            </div>
-          </details>
-        {% else %}
-          <a class="rw-switch rw-{{ tone }}" href="{{ menu.href(folder) }}" title="{{ title }} · Coming soon">
-            {{ menu.icon(glyph) }}{{ title }}
-          </a>
-        {% endif %}
-      {% endfor %}
-      <details class="rw-switch rw-purple rw-resources{% if current in ['cheatsheets', 'field-notes.md', 'social-engineering'] %} rw-current{% endif %}" name="rw-sections">
-        <summary>{{ menu.icon('book-open-outline') }}Resources{{ menu.icon('chevron-down') }}</summary>
-        <div class="rw-pop">
-          {% for folder, title, tone, glyph in menu.resources %}
-            <a class="rw-{{ tone }}" href="{{ menu.href(folder) }}">{{ menu.icon(glyph) }}{{ title }}</a>
-          {% endfor %}
-          <a class="rw-split" href="{{ nav.homepage.url | url }}#topics">{{ menu.icon('view-grid-outline') }}All topics</a>
-          <a href="{{ nav.homepage.url | url }}#projects">{{ menu.icon('layers-outline') }}Featured projects</a>
-          <a href="{{ 'DISCLAIMER/' | url }}">{{ menu.icon('information-outline') }}Disclaimer</a>
-          <a class="rw-split" href="https://benjitrapp.github.io/">{{ menu.icon('arrow-top-right') }}Der Benji</a>
-        </div>
-      </details>
-    </div>
     {% if "material/search" in config.plugins %}
       <label class="md-header__button md-icon" for="__search" aria-label="Search">
         {% include ".icons/material/magnify.svg" %}
