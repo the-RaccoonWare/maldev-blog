@@ -2,6 +2,8 @@
 
 {% block extrahead %}
   {{ super() }}
+  <link rel="stylesheet" href="{{ 'chapters.css' | url }}?v=1">
+  <script defer src="{{ 'chapters.js' | url }}?v=1"></script>
   <script>
     // Material restores by index. Preserve the saved theme when the palette is reordered.
     (() => {
@@ -15,6 +17,21 @@
 {% endblock %}
 
 {% block content %}
+  {% if page and page.file %}
+    {% import "partials/topics.html" as menu with context %}
+    {% set current = page.file.src_uri.split('/')[0] %}
+    {% for folder, title, tone, glyph in menu.topics + menu.resources if folder == current %}
+      {% set parents = page.ancestors | list | reverse | list %}
+      {% set category = parents[1] if parents | length > 1 %}
+      <div class="rw-path rw-{{ tone }}{% if category and category.title == 'Physical Access' %} rw-physical{% endif %}">
+        <a href="{{ menu.href(folder) }}">{{ menu.icon(glyph) }}{{ title }}</a>
+        {% if category %}
+          {{ menu.icon('chevron-right') }}
+          <a href="{{ nav.homepage.url | url }}#{{ menu.target(folder, category) }}">{{ category.title | e }}</a>
+        {% endif %}
+      </div>
+    {% endfor %}
+  {% endif %}
   {{ super() }}
   {% if page and page.url == 'cheatsheets/powershell-cheatsheet/' %}
     {{ benji_card('2023-10-22-PowerShell-RTR-Scripts', 'PowerShell RTR Snippets', 'powershell-rtr',
