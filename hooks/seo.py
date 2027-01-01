@@ -184,6 +184,8 @@ def on_page_context(context, page, config, nav):
     kind = "WebSite" if page.is_homepage else "CollectionPage" if topic or page.url == "maldev/" else "BlogPosting" if article else "WebPage"
     artwork = {"black-teaming": "badge-reader", "maldev": "tdc"}
     default_image = "assets/rw/" + artwork.get(folder, "logo") + ".webp"
+    if topic or page.url in ("maldev/", "field-notes/"):
+        default_image = "assets/rw/topics/" + page.url.rstrip("/") + ".webp"
     image = urljoin(home, page.meta.get("image", default_image))
     item = {"@type": kind, "name": config.site_name if page.is_homepage else title,
             "url": page.canonical_url, "description": summary, "image": image, "publisher": company}
