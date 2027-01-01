@@ -6,6 +6,10 @@
 
 {% block extrahead %}
   {{ super() }}
+  {% if collection %}
+    <link rel="stylesheet" href="{{ 'collections.css' | url }}?v=1">
+    <script defer src="{{ 'collections.js' | url }}?v=1"></script>
+  {% endif %}
   {% if seo %}
     <meta property="og:type" content="{{ 'article' if seo.article else 'website' }}">
     <meta property="og:site_name" content="{{ config.site_name | e }}">
@@ -39,12 +43,20 @@
 
 {% block site_nav %}
   {% include "partials/nav.html" %}
-  {% if page and "toc" not in (page.meta.hide | default([])) %}
+  {% if page and not collection and "toc" not in (page.meta.hide | default([])) %}
     <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
       <div class="md-sidebar__scrollwrap">
         <div class="md-sidebar__inner">{% include "partials/toc.html" %}</div>
       </div>
     </div>
+  {% endif %}
+{% endblock %}
+
+{% block container %}
+  {% if collection %}
+    {% include "partials/collection.html" %}
+  {% else %}
+    {{ super() }}
   {% endif %}
 {% endblock %}
 
@@ -65,20 +77,11 @@
     {% endfor %}
   {% endif %}
   {{ super() }}
-  {% if page and page.meta.topic %}
-    {% import "partials/topics.html" as menu with context %}
-    {% for folder, title, tone, glyph in menu.topics + menu.resources if folder == page.meta.topic %}
-      <nav aria-label="{{ title | e }} articles" class="rw-{{ tone }}">
-        {{ topic_list(menu.sections[title]) }}
-      </nav>
-    {% endfor %}
-  {% elif seo and seo.article %}
+  {% if seo and seo.article %}
     <aside aria-label="About this publication">
       <hr>
       <strong><a href="{{ nav.homepage.url | url }}">RaccoonWare</a></strong> · Security Research
-      {% if page.url == "field-notes/" %}
-        <p>For more investigation checklists, see <a href="https://benjitrapp.github.io/defenses/2023-12-10-dfir/">Benjamin Trapp’s DFIR cheat sheet</a>.</p>
-      {% elif page.url == "black-teaming/joint-tabletop/" %}
+      {% if page.url == "black-teaming/joint-tabletop/" %}
         <p>Compare the roles in this exercise with <a href="https://benjitrapp.github.io/defenses/2022-10-04-csirt/">Benjamin Trapp’s CSIRT mind map</a>.</p>
       {% endif %}
     </aside>
@@ -87,19 +90,7 @@
     {{ benji_card('2023-10-22-PowerShell-RTR-Scripts', 'PowerShell RTR Snippets', 'powershell-rtr',
                   'How do you use PowerShell during an incident? Benji shares examples for Windows and Azure AD.') }}
   {% endif %}
-  <div class="social-container">
-    <b>Share this content</b>
-    <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
-      <a class="a2a_dd" href="https://www.addtoany.com/share"></a>
-      <a class="a2a_button_x"></a>
-      <a class="a2a_button_telegram"></a>
-      <a class="a2a_button_linkedin"></a>
-      <a class="a2a_button_email"></a>
-      <a class="a2a_button_microsoft_teams"></a>
-    </div>
-    <br>
-    <script async src="https://static.addtoany.com/menu/page.js"></script>
-  </div>
+  {% include "partials/sharing.html" %}
 {% endblock %}
 
 {% block scripts %}
@@ -116,21 +107,4 @@
     <span class="rw-benji-summary">{{ summary }}</span>
     <span class="rw-benji-cta">Read on Der Benji <span aria-hidden="true" class="md-icon">{% include ".icons/octicons/arrow-up-right-16.svg" %}</span></span>
   </a>
-{% endmacro %}
-
-{% macro topic_list(items) %}
-  {% for group in items if group.is_section %}
-    <details class="note" open>
-      <summary>{{ group.title | e }}</summary>
-      {{ topic_list(group.children) }}
-    </details>
-  {% endfor %}
-  {% set pages = items | selectattr("is_page") | list %}
-  {% if pages %}
-    <ul>
-      {% for entry in pages %}
-        <li><a href="{{ entry.url | url }}">{{ (entry.typeset.title if entry.typeset else entry.title) | e }}</a></li>
-      {% endfor %}
-    </ul>
-  {% endif %}
 {% endmacro %}

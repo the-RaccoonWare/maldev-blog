@@ -1,0 +1,86 @@
+{% import "partials/topics.html" as menu with context %}
+{% set hub = collection %}
+<div class="rw-hub md-content" data-md-component="content" data-hub="{{ hub.slug }}">
+  <article class="md-content__inner">
+    <section class="hub-hero">
+      <img class="hub-art" src="{{ ('assets/rw/topics/' ~ hub.slug ~ '.webp') | url }}"
+           alt="" fetchpriority="high" width="619" height="410">
+      <div class="rw-wrap">
+        <div class="hub-label">{{ menu.icon(hub.icon) }}{{ hub.label }}</div>
+        <h1 id="{{ hub.anchor }}">{{ hub.first }}{% if hub.slug != 'maldev' %} {% endif %}<span>{{ hub.last }}</span></h1>
+        <p>{{ hub.intro }}</p>
+        <div class="hub-actions">
+          <a href="{{ hub.target | e }}">{{ hub.action }} {{ menu.icon('arrow-right') }}</a>
+          <button type="button" hidden aria-controls="hub-search" aria-expanded="false">
+            {{ menu.icon('magnify') }} Find {{ {'cases':'a case', 'readings':'a reading', 'references':'a sheet'}.get(hub.unit, 'an article') }}
+          </button>
+        </div>
+      </div>
+    </section>
+    <div class="rw-wrap">
+      <div class="hub-heading">
+        <h2>{{ hub.heading }}</h2>
+        <span role="status" data-unit="{{ hub.unit }}">{{ hub.total }} {{ hub.unit }}</span>
+      </div>
+      <div id="hub-search" hidden>
+        <input type="search" aria-label="Filter this collection" placeholder="Search titles and topics…" autocomplete="off">
+        <button type="button" aria-label="Clear and close search">{{ menu.icon("close") }}</button>
+      </div>
+      {% if hub.total > 8 %}
+        <div class="hub-filters" role="group" aria-label="Filter by topic" hidden>
+          <button type="button" aria-pressed="true">All</button>
+          {% for card in hub.cards %}
+            <button type="button" aria-pressed="false">{{ card.name | e }}</button>
+          {% endfor %}
+        </div>
+      {% endif %}
+      <nav class="hub-grid" aria-label="{{ hub.first }} {{ hub.last }} articles">
+        {% for card in hub.cards %}
+          <section class="hub-card"{% if card.anchor %} id="{{ card.anchor }}"{% endif %}>
+            <div class="hub-cover">
+              <div class="hub-label">{{ {'maldev':'Step','social-engineering':'Part'}.get(hub.slug,'Topic') }} {{ '%02d'|format(loop.index) }}</div>
+              <h3>
+                {% if card.anchor %}<a href="#{{ card.anchor }}">{{ card.name | e }}</a>
+                {% else %}{{ card.name | e }}{% endif %}
+              </h3>
+              <div class="hub-emblem">{{ menu.icon(card.icon or menu.icons.get(card.name, 'folder-outline')) }}</div>
+            </div>
+            {% if card.guide_html %}
+              <div class="hub-guide">{{ card.guide_html }}</div>
+            {% else %}
+              <ul id="hub-list-{{ loop.index }}">
+                {% for row in card.rows %}
+                  <li data-scope="{{ row.scope | default('') | e }}">
+                    <a href="{{ row.url | e }}"{% if row.full and row.title != row.full %} title="{{ row.full | e }}"{% endif %}>
+                      <span>{{ row.title | e }}{% if row.note %}<small>{{ row.note | e }}</small>{% endif %}</span>
+                      {{ menu.icon('chevron-right') }}
+                    </a>
+                  </li>
+                {% endfor %}
+              </ul>
+              {% if card.rows | length > 4 %}
+                <button class="hub-more" hidden type="button" aria-controls="hub-list-{{ loop.index }}" aria-expanded="false"></button>
+              {% endif %}
+            {% endif %}
+          </section>
+        {% endfor %}
+      </nav>
+      <button class="hub-reset" type="button" hidden>No matches. Clear filters</button>
+      <div class="hub-rest md-typeset">
+        {% if hub.slug == 'field-notes' %}
+          {% include "partials/actions.html" %}
+          <a href="#related-reading">Related reading {{ menu.icon('arrow-down') }}</a>
+        {% endif %}
+        {{ hub.rest }}
+        {% if hub.slug == 'field-notes' %}
+          <p>For more investigation checklists, see <a href="https://benjitrapp.github.io/defenses/2023-12-10-dfir/">Benjamin Trapp’s DFIR cheat sheet</a>.</p>
+        {% endif %}
+      </div>
+      <nav class="hub-next" aria-label="More collections">
+        <a href="{{ nav.homepage.url | url }}#topics">{{ menu.icon('view-grid-outline') }} All topics</a>
+        <a href="{{ (hub.following ~ '/') | url }}">{{ menu.icon(hub.next_icon) }} {{ hub.next_label }} {{ menu.icon('arrow-right') }}</a>
+      </nav>
+      {% include "partials/sharing.html" %}
+    </div>
+  </article>
+</div>
