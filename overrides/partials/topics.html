@@ -28,6 +28,8 @@
 {%- endmacro %}
 {% macro href(folder) -%}
   {%- if folder == 'field-notes' -%}{{ 'field-notes/' | url }}
+  {%- elif folder == "Redteaming" -%}{{ "red-teaming/" | url }}
+  {%- elif folder in ["maldev", "black-teaming", "social-engineering", "cheatsheets"] -%}{{ (folder ~ "/") | url }}
   {%- else -%}{{ nav.homepage.url | url }}#{{ target(folder) }}
   {%- endif -%}
 {%- endmacro %}

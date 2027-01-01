@@ -53,9 +53,9 @@
           {% if group and group.is_section %}
             {{ branch(group, 'rw-level-' ~ folder, glyph, tone, menu.href(folder), folder) }}
           {% else %}
-            <a class="rw-{{ tone }}" href="{{ menu.href(folder) }}"{% if group and group == page %} aria-current="page"{% endif %}>
+            <a class="rw-{{ tone }}" href="{{ menu.href(folder) }}"{% if (group and group == page) or (page and page.url == folder ~ "/") %} aria-current="page"{% endif %}>
               {{ menu.icon(glyph) }}{{ title }}
-              {% if not group %}<small>Coming soon</small>{% endif %}
+              {% if not group %}<small>{{ "Reading guide" if folder == "maldev" else "Coming soon" }}</small>{% endif %}
             </a>
           {% endif %}
         {% endfor %}
