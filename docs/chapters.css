@@ -1,52 +1,3 @@
-/* Category browser. The basic links stay available without scripting. */
-.rw-sections .rw-switch:has(.rw-browser) { position: static }
-.rw-header .rw-pop.rw-browser {
-  display: grid;
-  grid-template-columns: 14rem minmax(0, 1fr);
-  width: min(39rem, 92vw);
-  left: 50%;
-  transform: translateX(-50%);
-  padding: .8rem;
-  gap: .75rem;
-  max-height: calc(100dvh - 4.5rem);
-}
-.rw-browser, .rw-browser * { box-sizing: border-box }
-.rw-browser [hidden] { display: none }
-.rw-filter {
-  display: flex;
-  align-items: center;
-  gap: .55rem;
-  width: 100%;
-  padding: .54rem;
-  border-radius: .35rem;
-  text-align: left;
-  white-space: normal;
-  font: .74rem/1.35 var(--display);
-  cursor: pointer;
-}
-.rw-filter small { margin-left: auto; color: var(--subtle); font: .63rem var(--mono) }
-.rw-filter:is(:hover, [aria-pressed=true]) {
-  color: var(--tone);
-  background: color-mix(in srgb, var(--tone) 11%, transparent);
-}
-.rw-browser .rw-all { margin-bottom: .45rem; background: none; font: .88rem var(--display) }
-.rw-pages { padding-left: .8rem; border-left: 1px solid var(--line); min-width: 0 }
-.rw-find {
-  width: 100%;
-  background: var(--md-default-bg-color);
-  color: var(--ink);
-  padding: .55rem .65rem;
-  border: 1px solid var(--line);
-  border-radius: .38rem;
-  font: .75rem system-ui, sans-serif;
-}
-.rw-total { margin: .55rem 0 .28rem .4rem; color: var(--subtle); font: .62rem var(--mono) }
-.rw-choices { max-height: min(17rem, 52dvh); overflow: auto; scrollbar-width: thin; overscroll-behavior: contain }
-.rw-choices a { font-size: .73rem; overflow-wrap: anywhere }
-.rw-choices a.rw-category { color: var(--tone); font: .79rem var(--display); margin-top: .35rem }
-.rw-choices .rw-category:first-child { margin-top: 0 }
-.rw-browser > a { grid-column: 1 / -1 }
-
 /* Shared chapter hierarchy */
 body[data-md-color-scheme] {
   --chapter: var(--aqua);
@@ -159,8 +110,6 @@ body[data-md-color-scheme="synthwave"] {
   color: var(--ink);
 }
 .md-sidebar--secondary .md-nav__item > nav { margin-bottom: .5rem }
-.rw-tree .rw-root > nav > ul > .md-nav__item--nested > label { font-weight: 650 }
-.rw-tree .rw-root a.md-nav__link--active { color: var(--tone) }
 .md-typeset .rw-outline { display: none }
 @media (max-width: 59.984375em) {
   .md-typeset details.rw-outline {

@@ -2,8 +2,8 @@
 
 {% block extrahead %}
   {{ super() }}
-  <link rel="stylesheet" href="{{ 'chapters.css' | url }}?v=1">
-  <script defer src="{{ 'chapters.js' | url }}?v=1"></script>
+  <link rel="stylesheet" href="{{ 'chapters.css' | url }}?v=drawer-1">
+  <script defer src="{{ 'chapters.js' | url }}?v=drawer-1"></script>
   <script>
     // Material restores by index. Preserve the saved theme when the palette is reordered.
     (() => {
@@ -14,6 +14,17 @@
       if (index >= 0 && index !== saved.index) __md_set("__palette", { ...saved, index });
     })();
   </script>
+{% endblock %}
+
+{% block site_nav %}
+  {% include "partials/nav.html" %}
+  {% if page and "toc" not in (page.meta.hide | default([])) %}
+    <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+      <div class="md-sidebar__scrollwrap">
+        <div class="md-sidebar__inner">{% include "partials/toc.html" %}</div>
+      </div>
+    </div>
+  {% endif %}
 {% endblock %}
 
 {% block content %}
