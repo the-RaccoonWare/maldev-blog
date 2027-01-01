@@ -1,7 +1,28 @@
 {% extends "base.html" %}
 
+{% block htmltitle %}
+  {% if seo %}<title>{{ seo.title | e }} | {{ config.site_name | e }}</title>{% else %}{{ super() }}{% endif %}
+{% endblock %}
+
 {% block extrahead %}
   {{ super() }}
+  {% if seo %}
+    <meta property="og:type" content="{{ 'article' if seo.article else 'website' }}">
+    <meta property="og:site_name" content="{{ config.site_name | e }}">
+    <meta property="og:title" content="{{ seo.title | e }}">
+    <meta property="og:description" content="{{ seo.summary | e }}">
+    <meta property="og:url" content="{{ page.canonical_url | e }}">
+    <meta property="og:image" content="{{ seo.image | e }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ seo.title | e }}">
+    <meta name="twitter:description" content="{{ seo.summary | e }}">
+    <meta name="twitter:image" content="{{ seo.image | e }}">
+    {% if config.extra.google_site_verification %}<meta name="google-site-verification" content="{{ config.extra.google_site_verification | e }}">{% endif %}
+    {% if config.extra.bing_site_verification %}<meta name="msvalidate.01" content="{{ config.extra.bing_site_verification | e }}">{% endif %}
+    <script type="application/ld+json">{{ seo.schema | tojson }}</script>
+  {% else %}
+    <meta name="robots" content="noindex">
+  {% endif %}
   <link rel="stylesheet" href="{{ 'chapters.css' | url }}?v=drawer-1">
   <script defer src="{{ 'chapters.js' | url }}?v=drawer-1"></script>
   <script>
@@ -28,7 +49,7 @@
 {% endblock %}
 
 {% block content %}
-  {% if page and page.file %}
+  {% if page and page.file and not page.meta.topic and page.url != "maldev/" %}
     {% import "partials/topics.html" as menu with context %}
     {% set current = page.file.src_uri.split('/')[0] %}
     {% for folder, title, tone, glyph in menu.topics + menu.resources if folder == current %}
@@ -44,6 +65,24 @@
     {% endfor %}
   {% endif %}
   {{ super() }}
+  {% if page and page.meta.topic %}
+    {% import "partials/topics.html" as menu with context %}
+    {% for folder, title, tone, glyph in menu.topics + menu.resources if folder == page.meta.topic %}
+      <nav aria-label="{{ title | e }} articles" class="rw-{{ tone }}">
+        {{ topic_list(menu.sections[title]) }}
+      </nav>
+    {% endfor %}
+  {% elif seo and seo.article %}
+    <aside aria-label="About this publication">
+      <hr>
+      <strong><a href="{{ nav.homepage.url | url }}">RaccoonWare</a></strong> · Security Research
+      {% if page.url == "field-notes/" %}
+        <p>For more investigation checklists, see <a href="https://benjitrapp.github.io/defenses/2023-12-10-dfir/">Benjamin Trapp’s DFIR cheat sheet</a>.</p>
+      {% elif page.url == "black-teaming/joint-tabletop/" %}
+        <p>Compare the roles in this exercise with <a href="https://benjitrapp.github.io/defenses/2022-10-04-csirt/">Benjamin Trapp’s CSIRT mind map</a>.</p>
+      {% endif %}
+    </aside>
+  {% endif %}
   {% if page and page.url == 'cheatsheets/powershell-cheatsheet/' %}
     {{ benji_card('2023-10-22-PowerShell-RTR-Scripts', 'PowerShell RTR Snippets', 'powershell-rtr',
                   'How do you use PowerShell during an incident? Benji shares examples for Windows and Azure AD.') }}
@@ -77,4 +116,21 @@
     <span class="rw-benji-summary">{{ summary }}</span>
     <span class="rw-benji-cta">Read on Der Benji <span aria-hidden="true" class="md-icon">{% include ".icons/octicons/arrow-up-right-16.svg" %}</span></span>
   </a>
+{% endmacro %}
+
+{% macro topic_list(items) %}
+  {% for group in items if group.is_section %}
+    <details class="note" open>
+      <summary>{{ group.title | e }}</summary>
+      {{ topic_list(group.children) }}
+    </details>
+  {% endfor %}
+  {% set pages = items | selectattr("is_page") | list %}
+  {% if pages %}
+    <ul>
+      {% for entry in pages %}
+        <li><a href="{{ entry.url | url }}">{{ (entry.typeset.title if entry.typeset else entry.title) | e }}</a></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
 {% endmacro %}
