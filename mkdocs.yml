@@ -80,6 +80,8 @@ plugins:
 hooks:
   - hooks/navigation.py
   - hooks/notes.py
+  - hooks/seo.py
+  - hooks/verifyseo.py
 
 watch:
   - field-notes
