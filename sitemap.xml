@@ -1,0 +1,671 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+         <loc>https://raccoonwa.re/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/DISCLAIMER/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/field-notes/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/CI-CD%20%26%20DevOps/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/CI-CD%20%26%20DevOps/azure-devops/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/CI-CD%20%26%20DevOps/buildkite/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/CI-CD%20%26%20DevOps/circle-ci/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/CI-CD%20%26%20DevOps/drone-ci/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/CI-CD%20%26%20DevOps/github-actions/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/TTPs/access/html-smuggling/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/TTPs/access/initial-access/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/TTPs/access/office-attacks/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/TTPs/access/phishing/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/TTPs/access/web-attack-surface/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/TTPs/access/windows-download-execute/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/TTPs/access/windows-using-credentials/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/TTPs/discovery/service-enumeration/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/TTPs/escalation/linux-privilege-escalation/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/TTPs/escalation/windows-privilege-escalation/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/TTPs/evasion/edr-bypass/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/TTPs/evasion/elastic-edr/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/TTPs/evasion/linux-evasion/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/TTPs/evasion/proxy-bypass/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/TTPs/evasion/windows-amsi-bypass/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/TTPs/evasion/windows-defenses/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/TTPs/evasion/windows-dpapi/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/TTPs/lateral%20movement/pivoting/network-pivoting-techniques/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/TTPs/persistence/kubernetes-persistence/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/TTPs/persistence/linux-persistence/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/TTPs/persistence/rdp-persistence/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/TTPs/persistence/windows-persistence/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/ad-adcs-certificate-services/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/ad-adds-acl-ace/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/ad-adds-enumerate/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/ad-adds-group-policy-objects/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/ad-adds-groups/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/ad-adds-linux/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/ad-adds-machineaccountquota/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/ad-adds-ntds-dumping/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/ad-adds-rodc/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/ad-adfs-federation-services/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/ad-integrated-dns/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/ad-roasting-asrep/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/ad-roasting-kerberoasting/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/ad-roasting-timeroasting/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/ad-tricks/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/deployment-sccm/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/deployment-wsus/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/hash-capture/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/hash-over-pass-the-hash/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/hash-pass-the-hash/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/hash-pass-the-key/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/internal-dcom/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/internal-mitm-relay/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/internal-pxe-boot-image/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/internal-shares/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/kerberos-bronze-bit/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/kerberos-delegation-constrained/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/kerberos-delegation-rbcd/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/kerberos-delegation-unconstrained/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/kerberos-s4u/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/kerberos-tickets/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/pwd-comments/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/pwd-dsrm-credentials/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/pwd-group-policy-preferences/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/pwd-precreated-computer/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/pwd-read-gmsa/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/pwd-read-laps/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/pwd-shadow-credentials/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/pwd-spraying/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/trust-pam/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/trust-relationship/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/trust-sid-hijacking/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/trust-ticket/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/CVE/MS14-068/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/CVE/NoPAC/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/CVE/PrintNightmare/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/CVE/PrivExchange/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/active-directory/CVE/ZeroLogon/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/aws/aws-access-token/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/aws/aws-cli/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/aws/aws-cognito/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/aws/aws-dynamodb/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/aws/aws-ec2/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/aws/aws-enumeration/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/aws/aws-iam/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/aws/aws-ioc-detection/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/aws/aws-lambda/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/aws/aws-metadata/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/aws/aws-s3-bucket/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/aws/aws-ssm/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/aws/aws-training/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/azure/aka-ms/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/azure/azure-access-and-token/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/azure/azure-ad-conditional-access-policy/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/azure/azure-ad-connect/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/azure/azure-devices-users-sp/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/azure/azure-enumeration/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/azure/azure-persistence/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/azure/azure-phishing/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/azure/azure-requirements/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/azure/azure-services-application-endpoint/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/azure/azure-services-application-proxy/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/azure/azure-services-container-registry/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/azure/azure-services-deployment-template/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/azure/azure-services-devops/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/azure/azure-services-keyvault/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/azure/azure-services-microsoft-intune/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/azure/azure-services-office-365/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/azure/azure-services-runbook/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/azure/azure-services-storage-blob/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/azure/azure-services-virtual-machine/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/azure/azure-services-web-apps/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/azure/azure-services-web-domains/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/ibm/ibm-cloud-databases/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/cloud/ibm/ibm-cloud-object-storage/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/command-control/cobalt-strike-beacons/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/command-control/cobalt-strike-kits/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/command-control/cobalt-strike/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/command-control/metasploit/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/command-control/sliver/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/containers/docker/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/containers/kubernetes/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/databases/mssql-audit-checks/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/databases/mssql-command-execution/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/databases/mssql-credentials/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/databases/mssql-enumeration/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/databases/mssql-linked-database/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/methodology/android-applications/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/methodology/backup-credential-exposure/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/methodology/bug-hunting-methodology/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/methodology/runtime-data-integrity/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/methodology/source-code-analysis/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/Redteaming/methodology/vulnerability-reports/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/black-teaming/badge-and-door/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/black-teaming/elicitation-at-checkout/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/black-teaming/elicitation-tradecraft/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/black-teaming/joint-tabletop/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/black-teaming/sabotage-and-insider-threat/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/black-teaming/physical-access/tailgating/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/cheatsheets/escape-breakout/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/cheatsheets/hash-cracking/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/cheatsheets/k8s-cheatsheet/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/cheatsheets/mimikatz-cheatsheet/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/cheatsheets/miscellaneous-tricks/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/cheatsheets/netexec-cheatsheet/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/cheatsheets/network-discovery/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/cheatsheets/powershell-cheatsheet/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/cheatsheets/shell-bind-cheatsheet/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/cheatsheets/shell-reverse-cheatsheet/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/cheatsheets/source-code-management-ci/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/social-engineering/elicitation/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/social-engineering/elicitation_02-psychology/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/social-engineering/elicitation_03-techniques/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/social-engineering/elicitation_04-rapport/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/social-engineering/elicitation_04a-interview-lab/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/social-engineering/elicitation_05-aggregation/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/social-engineering/elicitation_06-visitors/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/social-engineering/elicitation_07-counter-elicitation/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/social-engineering/elicitation_08-investigation/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/social-engineering/help-desk-recovery/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/social-engineering/payment-change/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/red-teaming/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/black-teaming/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/social-engineering/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/cheatsheets/</loc>
+         
+    </url>
+    <url>
+         <loc>https://raccoonwa.re/maldev/</loc>
+         
+    </url>
+</urlset>
