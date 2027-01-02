@@ -5,6 +5,8 @@
     <section class="hub-hero">
       <img class="hub-art" src="{{ ('assets/rw/topics/' ~ hub.slug ~ '.webp') | url }}"
            alt="" fetchpriority="high" width="619" height="410">
+      <img class="hub-logo" src="{{ 'assets/rw/collection-logo.webp' | url }}"
+           alt="" width="82" height="82" decoding="async">
       <div class="rw-wrap">
         <div class="hub-label">{{ menu.icon(hub.icon) }}{{ hub.label }}</div>
         <h1 id="{{ hub.anchor }}">{{ hub.first }}{% if hub.slug != 'maldev' %} {% endif %}<span>{{ hub.last }}</span></h1>
