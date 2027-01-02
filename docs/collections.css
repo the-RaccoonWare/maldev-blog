@@ -35,6 +35,19 @@
 }
 [data-hub="red-teaming"] .hub-art { object-position: center top }
 [data-hub="social-engineering"] .hub-art { width: min(53%,980px) }
+.hub-logo {
+  position: absolute;
+  top: 24px;
+  right: max(5%,50% - 30rem);
+  width: 82px;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px #000b) drop-shadow(0 0 2px #030816b0);
+}
+/* Keep the two faces in the conversation visible. */
+@media (min-width: 681px) {
+  [data-hub="social-engineering"] .hub-logo { top: auto; bottom: 24px }
+}
 .hub-hero::before, .hub-hero::after {
   content: "";
   position: absolute;
@@ -217,6 +230,8 @@
   .hub-actions a { font-size: 14px; padding-inline: 14px; gap: 10px }
 }
 @media (max-width: 680px) {
+  .hub-logo { top: 5vw; left: 5%; right: auto; width: 68px }
+  [data-hub="social-engineering"] .hub-logo { left: 50%; transform: translateX(-50%) }
   .hub-hero .rw-wrap { padding: clamp(126px,35vw,194px) 0 28px }
   .hub-hero .hub-art { width: 100%; height: clamp(196px,58vw,316px); mask-image: linear-gradient(#000 31%,transparent 100%) }
   .hub-hero::before { display: none }
